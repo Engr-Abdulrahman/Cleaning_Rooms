@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>قائمة تنظيف غرف فندق حياة المدينة</title>
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 550'%3E%3Crect width='1000' height='550' fill='%23060810'/%3E%3Crect x='85' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='240' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='331' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Cpolygon points='369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30' fill='%23A19C96'/%3E%3Crect x='631' y='30' width='38' height='490' fill='%23A19C96'/%3E%3Crect x='722' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Crect x='877' y='30' width='38' height='490' fill='%23454B7E'/%3E%3Cpath d='M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z' fill='%23454B7E'/%3E%3C/svg%3E">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+        font-family: 'IBM Plex Sans Arabic', sans-serif;
+        font-weight: 500; background: #060810; direction: rtl;
+        color: #e2e8f0; line-height: 1.4; min-height: 100vh;
+    }
+
+    .app-header {
+        position: sticky; top: 0; z-index: 50; background: #0a0d18;
+        padding: 12px 16px; display: flex; justify-content: space-between;
+        align-items: center; gap: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.6);
+        border-bottom: 1px solid rgba(212,163,115,0.15);
+    }
+    .app-header::before {
+        content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+        background: linear-gradient(90deg, #2ecc71, #8b5cf6, #fbbf24);
+    }
+    .app-header .brand { display: flex; align-items: center; gap: 10px; }
+    .app-header .brand svg { width: 70px; height: auto; }
+    .app-header .brand .brand-text { font-size: 15px; font-weight: 800; color: #fbbf24; }
+    .app-header .header-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .header-btn {
+        background: #141928; border: 1.5px solid #232a3d; color: #94a3b8;
+        padding: 7px 12px; border-radius: 6px; font-family: inherit;
+        font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.2s;
+        display: flex; align-items: center; gap: 5px;
+    }
+    .header-btn:hover { border-color: #fbbf24; color: #fbbf24; }
+    .header-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+    .header-btn.active-tab { border-color: #fbbf24; color: #fbbf24; background: rgba(251,191,36,0.1); }
+
+    .buildings-nav {
+        position: sticky; top: 57px; z-index: 45; background: #0a0d18;
+        padding: 10px 12px; display: flex; gap: 8px; overflow-x: auto;
+        scrollbar-width: none; border-bottom: 1px solid rgba(255,255,255,0.06);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .buildings-nav::-webkit-scrollbar { display: none; }
+    .building-tab {
+        flex-shrink: 0; padding: 8px 16px; background: #141928;
+        border: 1.5px solid #232a3d; border-radius: 6px; color: #94a3b8;
+        font-family: inherit; font-size: 13px; font-weight: 800;
+        cursor: pointer; transition: all 0.2s; white-space: nowrap;
+    }
+    .building-tab:hover { border-color: #fbbf24; color: #fbbf24; }
+    .building-tab.active {
+        background: linear-gradient(135deg, #fbbf24, #d4a373);
+        border-color: #fbbf24; color: #060810;
+        box-shadow: 0 2px 10px rgba(251,191,36,0.3);
+    }
+    .building-tab.floor-zero { border-color: rgba(139,92,246,0.5); color: #a78bfa; }
+    .building-tab.floor-zero.active {
+        background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+        border-color: #a78bfa; color: #060810;
+    }
+
+    .app-content { max-width: 900px; margin: 0 auto; padding: 16px; padding-bottom: 30px; }
+
+    .welcome-card {
+        background: linear-gradient(135deg, #14281f, #141928);
+        border-radius: 10px; padding: 20px; margin-bottom: 12px;
+        border: 1px solid rgba(74,222,128,0.2);
+    }
+    .welcome-card .greet-hello { font-size: 14px; color: #94a3b8; font-weight: 600; margin-bottom: 4px; }
+    .welcome-card .greet-name { font-size: 20px; font-weight: 800; color: #e2e8f0; word-break: break-word; }
+    .welcome-card.assign-mode { background: linear-gradient(135deg, #1f1428, #141928); border-color: rgba(168,85,247,0.3); }
+
+    .status-summary {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        gap: 8px; margin-bottom: 14px;
+    }
+    .status-summary .ss-item {
+        background: #0a0d18; border-radius: 8px; padding: 10px 6px;
+        text-align: center; border: 1px solid rgba(255,255,255,0.06);
+    }
+    .status-summary .ss-item .ss-count { font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .status-summary .ss-item .ss-label { font-size: 10.5px; font-weight: 700; color: #94a3b8; margin-top: 3px; }
+    .status-summary .ss-item.clean .ss-count { color: #4ade80; }
+    .status-summary .ss-item.occupied .ss-count { color: #f87171; }
+    .status-summary .ss-item.departed .ss-count { color: #60a5fa; }
+    .status-summary .ss-item.pending .ss-count { color: #94a3b8; }
+
+    .rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (min-width: 500px) { .rooms-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .room-card {
+        background: linear-gradient(145deg, #141928, #0a0d18);
+        border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);
+        padding: 18px 12px; text-align: center; cursor: pointer;
+        transition: all 0.2s; box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+        position: relative; overflow: hidden;
+    }
+    .room-card:hover { border-color: #fbbf24; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(251,191,36,0.15); }
+    .room-card:active { transform: scale(0.98); }
+    .room-card .room-number { font-size: 22px; font-weight: 800; color: #fbbf24; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .room-card .room-label { font-size: 11px; color: #64748b; font-weight: 600; }
+    .room-card .room-cleaner { font-size: 10.5px; color: #4ade80; font-weight: 700; margin-top: 4px; }
+    .room-card .room-badge {
+        position: absolute; top: 8px; left: 8px;
+        font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+        background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4);
+    }
+    .room-card .room-badge.ok { background: rgba(34,197,94,0.15); color: #4ade80; border-color: rgba(34,197,94,0.4); }
+    .room-card .room-badge.pending { background: rgba(148,163,184,0.15); color: #94a3b8; border-color: rgba(148,163,184,0.4); }
+    .room-card .room-badge.occupied { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.4); }
+    .room-card .room-badge.departed { background: rgba(59,130,246,0.15); color: #60a5fa; border-color: rgba(59,130,246,0.4); }
+
+    .room-card.clean { background: linear-gradient(145deg, #0f2a1a, #0a1a10); border-color: rgba(34,197,94,0.5); box-shadow: 0 2px 14px rgba(34,197,94,0.25); }
+    .room-card.clean .room-number { color: #4ade80; }
+    .room-card.occupied-room { background: linear-gradient(145deg, #2a1010, #1a0808); border-color: rgba(239,68,68,0.4); }
+    .room-card.occupied-room .room-number { color: #f87171; }
+    .room-card.occupied-room:hover { border-color: #f87171; box-shadow: 0 6px 20px rgba(239,68,68,0.15); }
+    .room-card.departed-room { background: linear-gradient(145deg, #101a2a, #0a0d18); border-color: rgba(59,130,246,0.4); }
+    .room-card.departed-room .room-number { color: #60a5fa; }
+    .room-card.departed-room:hover { border-color: #60a5fa; box-shadow: 0 6px 20px rgba(59,130,246,0.15); }
+
+    .floor0-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 500px) { .floor0-stats { grid-template-columns: repeat(4, 1fr); } }
+    .f0-card { background: linear-gradient(145deg, #141928, #0a0d18); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); padding: 14px 12px; text-align: center; }
+    .f0-card .f0-floor { font-size: 15px; font-weight: 800; color: #fbbf24; margin-bottom: 8px; }
+    .f0-card .f0-total { font-size: 11px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; }
+    .f0-card .f0-rows { display: flex; flex-direction: column; gap: 4px; }
+    .f0-card .f0-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 4px; background: rgba(255,255,255,0.03); }
+    .f0-card .f0-row .lbl { color: #94a3b8; }
+    .f0-card .f0-row .val { font-weight: 800; }
+    .f0-card .f0-row.clean .val { color: #4ade80; }
+    .f0-card .f0-row.occupied .val { color: #f87171; }
+    .f0-card .f0-row.departed .val { color: #60a5fa; }
+    .f0-card .f0-row.pending .val { color: #94a3b8; }
+
+    .grand-total { background: linear-gradient(145deg, #1a1428, #0a0d18); border-radius: 10px; border: 1px solid rgba(167,139,250,0.4); padding: 16px; margin-bottom: 14px; }
+    .grand-total .gt-title { font-size: 14px; font-weight: 800; color: #a78bfa; margin-bottom: 10px; text-align: center; }
+    .grand-total .gt-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .grand-total .gt-item { text-align: center; }
+    .grand-total .gt-item .gt-num { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .grand-total .gt-item .gt-lbl { font-size: 10px; font-weight: 700; color: #94a3b8; margin-top: 2px; }
+    .grand-total .gt-item.total .gt-num { color: #fbbf24; }
+    .grand-total .gt-item.clean .gt-num { color: #4ade80; }
+    .grand-total .gt-item.occupied .gt-num { color: #f87171; }
+    .grand-total .gt-item.departed .gt-num { color: #60a5fa; }
+    .grand-total .gt-item.pending .gt-num { color: #94a3b8; }
+
+    .room-modal { position: fixed; inset: 0; z-index: 100; background: #060810; display: none; flex-direction: column; overflow: hidden; }
+    .room-modal.open { display: flex; }
+    .room-modal-header { background: #0a0d18; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); box-shadow: 0 2px 10px rgba(0,0,0,0.5); flex-shrink: 0; }
+    .room-modal-header .rm-title { font-size: 16px; font-weight: 800; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
+    .room-modal-header .rm-close { background: #141928; border: 1.5px solid #232a3d; color: #94a3b8; width: 36px; height: 36px; border-radius: 8px; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .room-modal-header .rm-close:hover { border-color: #ef4444; color: #ef4444; background: rgba(239,68,68,0.1); }
+    .room-modal-body { flex: 1; overflow-y: auto; padding: 14px 16px 100px; scrollbar-width: thin; scrollbar-color: #232a3d #060810; }
+    .room-modal-body::-webkit-scrollbar { width: 8px; }
+    .room-modal-body::-webkit-scrollbar-track { background: #060810; }
+    .room-modal-body::-webkit-scrollbar-thumb { background: #232a3d; border-radius: 4px; }
+
+    .step-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: #0a0d18; border-radius: 8px; margin-bottom: 8px; border-right: 3px solid #3b82f6; transition: all 0.2s; }
+    .step-row.done { border-right-color: #22c55e; background: rgba(34,197,94,0.06); }
+    .step-row.skipped { border-right-color: #fbbf24; background: rgba(251,191,36,0.06); }
+    .step-row .item-icon { flex-shrink: 0; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 1px; background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
+    .step-row.done .item-icon { background: rgba(34,197,94,0.12); color: #4ade80; border-color: rgba(34,197,94,0.35); }
+    .step-row.skipped .item-icon { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.35); }
+    .step-row .item-body { flex: 1; min-width: 0; }
+    .step-row .item-name { font-size: 13.5px; font-weight: 800; color: #e2e8f0; margin-bottom: 4px; line-height: 1.45; transition: color 0.2s; }
+    .step-row.done .item-name { color: #4ade80; }
+    .step-row.skipped .item-name { color: #fbbf24; }
+    .step-row .item-sub { font-size: 11.5px; font-weight: 600; color: #94a3b8; line-height: 1.6; }
+
+    .step-actions { display: flex; gap: 6px; margin-top: 10px; }
+    .step-btn { flex: 1; padding: 8px 10px; border-radius: 6px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.2s; background: #141928; border: 1.5px solid #232a3d; color: #94a3b8; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .step-btn:hover { border-color: #64748b; color: #e2e8f0; }
+    .step-btn.done-btn.active { background: #22c55e; border-color: #22c55e; color: #060810; }
+    .step-btn.skip-btn.active { background: #fbbf24; border-color: #fbbf24; color: #060810; }
+    .step-btn:disabled { cursor: not-allowed; opacity: 0.6; }
+
+    .room-notes-box { background: #0a0d18; border-radius: 8px; padding: 12px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.08); }
+    .room-notes-box label { display: block; font-size: 12px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; }
+    .room-notes-box textarea { width: 100%; min-height: 60px; resize: vertical; background: #060810; border: 1.5px solid #232a3d; border-radius: 6px; color: #e2e8f0; font-family: inherit; font-size: 12.5px; padding: 8px; line-height: 1.6; }
+    .room-notes-box textarea:focus { outline: none; border-color: #fbbf24; }
+
+    .room-modal-summary { background: linear-gradient(145deg, #141928, #0a0d18); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .room-modal-summary .rms-label { font-size: 13px; color: #94a3b8; font-weight: 700; }
+    .room-modal-summary .rms-badge { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+    .room-modal-summary .rms-badge.has-notes { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); }
+    .room-modal-summary .rms-badge.all-ok { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+
+    .approve-bar { position: sticky; bottom: 0; left: 0; right: 0; background: #0a0d18; border-top: 1px solid rgba(255,255,255,0.1); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 -4px 15px rgba(0,0,0,0.6); z-index: 10; }
+    .approve-btn { width: 100%; padding: 14px; border-radius: 8px; border: none; background: linear-gradient(135deg, #22c55e, #16a34a); color: #060810; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .approve-btn:hover:not(:disabled) { filter: brightness(1.1); }
+    .approve-btn:disabled { background: #232a3d; color: #64748b; cursor: not-allowed; }
+    .approve-hint { font-size: 11px; color: #94a3b8; font-weight: 700; text-align: center; }
+    .approve-hint.pending { color: #fbbf24; }
+
+    .occupied-msg { text-align: center; padding: 40px 20px; background: rgba(239,68,68,0.06); border-radius: 8px; border: 1px dashed rgba(239,68,68,0.4); }
+    .occupied-msg i { font-size: 40px; color: #f87171; margin-bottom: 14px; display: block; }
+    .occupied-msg .om-title { font-size: 16px; font-weight: 800; color: #f87171; margin-bottom: 6px; }
+    .occupied-msg .om-sub { font-size: 13px; color: #94a3b8; font-weight: 600; line-height: 1.6; }
+
+    .clean-msg { text-align: center; padding: 40px 20px; background: rgba(34,197,94,0.06); border-radius: 8px; border: 1px dashed rgba(34,197,94,0.4); }
+    .clean-msg i { font-size: 40px; color: #4ade80; margin-bottom: 14px; display: block; }
+    .clean-msg .cm-title { font-size: 16px; font-weight: 800; color: #4ade80; margin-bottom: 6px; }
+    .clean-msg .cm-sub { font-size: 13px; color: #94a3b8; font-weight: 600; line-height: 1.6; }
+
+    .login-screen { position: fixed; inset: 0; z-index: 200; background: radial-gradient(circle at center, #0f1424 0%, #060810 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+    .login-screen.hidden { display: none; }
+    .login-logo svg { width: 220px; height: auto; margin-bottom: 20px; }
+    .login-title { font-size: 18px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; text-align: center; }
+    .login-sub { font-size: 13px; color: #94a3b8; margin-bottom: 24px; text-align: center; }
+    .login-form { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 10px; }
+    .login-form input { width: 100%; padding: 12px 14px; border-radius: 8px; background: #141928; border: 1.5px solid #232a3d; color: #e2e8f0; font-family: inherit; font-size: 14px; text-align: center; }
+    .login-form input:focus { outline: none; border-color: #fbbf24; }
+    .login-form button { padding: 12px; border-radius: 8px; border: none; background: linear-gradient(135deg, #fbbf24, #d4a373); color: #060810; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+    .login-form button:hover { filter: brightness(1.1); }
+
+    .data-page { position: fixed; inset: 0; z-index: 150; background: #060810; display: none; flex-direction: column; overflow: hidden; }
+    .data-page.open { display: flex; }
+    .data-page-header { background: #0a0d18; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); flex-shrink: 0; gap: 8px; flex-wrap: wrap; }
+    .data-page-header .dp-title { font-size: 16px; font-weight: 800; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
+    .data-page-body { flex: 1; overflow: auto; padding: 12px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.data-table th, table.data-table td { padding: 8px 10px; border: 1px solid #232a3d; text-align: center; white-space: nowrap; }
+    table.data-table th { background: #141928; color: #fbbf24; font-weight: 800; position: sticky; top: 0; }
+    table.data-table td { background: #0a0d18; color: #e2e8f0; }
+    table.data-table td.done { color: #4ade80; font-weight: 800; }
+    table.data-table td.skip { color: #fbbf24; font-weight: 800; }
+    .data-empty { text-align: center; padding: 40px 20px; color: #64748b; font-weight: 700; }
+    .data-actions { display: flex; gap: 6px; padding: 10px 16px; border-top: 1px solid rgba(255,255,255,0.08); background: #0a0d18; }
+    .data-filter { display: flex; gap: 6px; align-items: center; padding: 8px 12px; }
+    .data-filter input[type="date"] { background: #141928; border: 1.5px solid #232a3d; border-radius: 6px; color: #e2e8f0; font-family: inherit; font-size: 12px; padding: 6px 8px; }
+    .data-filter input[type="date"]:focus { outline: none; border-color: #fbbf24; }
+    .data-filter button { background: #141928; border: 1.5px solid #232a3d; color: #94a3b8; border-radius: 6px; padding: 6px 10px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .data-filter button:hover { border-color: #fbbf24; color: #fbbf24; }
+
+    .assign-modal { position: fixed; inset: 0; z-index: 160; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .assign-modal.open { display: flex; }
+    .assign-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 360px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); }
+    .assign-modal-card .am-title { font-size: 16px; font-weight: 800; color: #fbbf24; text-align: center; margin-bottom: 16px; }
+    .assign-modal-card .am-options { display: flex; flex-direction: column; gap: 10px; }
+    .assign-option { padding: 14px; border-radius: 8px; border: 1.5px solid #232a3d; background: #0a0d18; color: #e2e8f0; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+    .assign-option.occupied { border-color: rgba(239,68,68,0.4); color: #f87171; }
+    .assign-option.occupied:hover { background: rgba(239,68,68,0.15); border-color: #f87171; }
+    .assign-option.departed { border-color: rgba(59,130,246,0.4); color: #60a5fa; }
+    .assign-option.departed:hover { background: rgba(59,130,246,0.15); border-color: #60a5fa; }
+    .assign-option.active { box-shadow: 0 0 0 2px currentColor inset; }
+    .assign-modal-card .am-cancel { margin-top: 12px; width: 100%; padding: 10px; background: transparent; border: 1.5px solid #232a3d; color: #94a3b8; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+    .assign-modal-card .am-cancel:hover { border-color: #ef4444; color: #ef4444; }
+
+    .foot-note { text-align: center; font-size: 11px; color: #64748b; padding: 16px; font-weight: 600; }
+
+    .loading-overlay { position: fixed; inset: 0; z-index: 300; background: rgba(6,8,16,0.92); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .loading-overlay.open { display: flex; }
+    .loading-overlay .spinner { width: 44px; height: 44px; border: 4px solid #232a3d; border-top-color: #fbbf24; border-radius: 50%; animation: spin 0.8s linear infinite; }
+    .loading-overlay .load-text { color: #fbbf24; font-weight: 800; font-size: 13px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: #141928; border: 1.5px solid #fbbf24; color: #fbbf24; padding: 12px 20px; border-radius: 8px; font-weight: 800; font-size: 13px; z-index: 400; transition: transform 0.3s; box-shadow: 0 4px 20px rgba(0,0,0,0.6); }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { border-color: #ef4444; color: #f87171; }
+    .toast.success { border-color: #22c55e; color: #4ade80; }
+
+    @media (max-width: 640px) {
+        .app-content { padding: 12px; }
+        .welcome-card { padding: 16px; }
+        .welcome-card .greet-name { font-size: 17px; }
+        .building-tab { padding: 7px 13px; font-size: 12px; }
+        .room-card { padding: 15px 8px; }
+        .room-card .room-number { font-size: 19px; }
+        .app-header .brand svg { width: 55px; }
+        .app-header .brand .brand-text { font-size: 13px; }
+        .header-btn { padding: 6px 9px; font-size: 11px; }
+        .status-summary .ss-item .ss-count { font-size: 17px; }
+        .status-summary .ss-item .ss-label { font-size: 9.5px; }
+        .grand-total .gt-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+</style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div class="load-text">جاري التحميل...</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- صفحة الدخول -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-logo">
+        <svg viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg" aria-label="شعار فندق حياة المدينة">
+            <rect x="85" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="240" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="331" y="30" width="38" height="490" fill="#A19C96" />
+            <polygon points="369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30" fill="#A19C96" />
+            <rect x="631" y="30" width="38" height="490" fill="#A19C96" />
+            <rect x="722" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="877" y="30" width="38" height="490" fill="#454B7E" />
+            <path d="M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z" fill="#454B7E" />
+        </svg>
+    </div>
+    <div class="login-title">قائمة تنظيف غرف فندق حياة المدينة</div>
+    <div class="login-sub">برجاء إدخال اسمك للبدء</div>
+    <div class="login-form">
+        <input type="text" id="userNameInput" placeholder="برجاء إدخال اسمك" autocomplete="off">
+        <button onclick="submitLogin()">دخول</button>
+    </div>
+</div>
+
+<!-- الهيدر -->
+<div class="app-header">
+    <div class="brand">
+        <svg viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg" aria-label="شعار فندق حياة المدينة">
+            <rect x="85" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="240" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="331" y="30" width="38" height="490" fill="#A19C96" />
+            <polygon points="369,30 500,240 631,30 660,30 660,520 631,520 631,155 500,345 369,155 369,520 340,520 340,30" fill="#A19C96" />
+            <rect x="631" y="30" width="38" height="490" fill="#A19C96" />
+            <rect x="722" y="30" width="38" height="490" fill="#454B7E" />
+            <rect x="877" y="30" width="38" height="490" fill="#454B7E" />
+            <path d="M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z" fill="#454B7E" />
+        </svg>
+        <div class="brand-text">قائمة تنظيف الغرف</div>
+    </div>
+    <div class="header-actions">
+        <button class="header-btn" onclick="refreshData()"><i class="fas fa-rotate"></i> تحديث</button>
+        <button class="header-btn" id="assignBtn" onclick="toggleAssignMode()"><i class="fas fa-user-tag"></i> تعيين الغرف</button>
+        <button class="header-btn" onclick="openDataPage()"><i class="fas fa-table"></i> الجدول</button>
+        <button class="header-btn danger" onclick="logout()"><i class="fas fa-right-from-bracket"></i> خروج</button>
+    </div>
+</div>
+
+<div class="buildings-nav" id="buildingsNav"></div>
+
+<div class="app-content">
+    <div class="welcome-card" id="welcomeCard">
+        <div class="greet-hello" id="greetHello">🏨 الدور</div>
+        <div class="greet-name" id="greetName">—</div>
+    </div>
+
+    <div class="status-summary" id="statusSummary"></div>
+
+    <div id="floorZeroContent" style="display:none;">
+        <div class="grand-total" id="grandTotal"></div>
+        <div class="floor0-stats" id="floorZeroStats"></div>
+    </div>
+
+    <div class="rooms-grid" id="roomsGrid"></div>
+
+    <div class="foot-note">© نظام قائمة تنظيف غرف فندق حياة المدينة</div>
+</div>
+
+<div class="room-modal" id="roomModal">
+    <div class="room-modal-header">
+        <div class="rm-title"><i class="fas fa-broom"></i> <span id="modalRoomTitle">—</span></div>
+        <button class="rm-close" onclick="closeRoomModal()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="room-modal-body" id="roomModalBody"></div>
+</div>
+
+<div class="data-page" id="dataPage">
+    <div class="data-page-header">
+        <div class="dp-title"><i class="fas fa-table"></i> جدول بيانات التنظيف</div>
+        <button class="rm-close" onclick="closeDataPage()"><i class="fas fa-xmark"></i></button>
+    </div>
+    <div class="data-filter">
+        <label style="font-size:12px;color:#94a3b8;font-weight:800;">فلترة بالتاريخ:</label>
+        <input type="date" id="filterDate" onchange="renderDataPage()">
+        <button onclick="document.getElementById('filterDate').value=''; renderDataPage();">إلغاء الفلتر</button>
+    </div>
+    <div class="data-page-body" id="dataPageBody"></div>
+    <div class="data-actions">
+        <button class="header-btn" style="flex:1;" onclick="exportCSV()"><i class="fas fa-file-csv"></i> تصدير CSV</button>
+        <button class="header-btn danger" style="flex:1;" onclick="clearAllData()"><i class="fas fa-trash"></i> مسح كل البيانات</button>
+    </div>
+</div>
+
+<div class="assign-modal" id="assignModal">
+    <div class="assign-modal-card">
+        <div class="am-title" id="assignModalTitle">تعيين حالة الغرفة</div>
+        <div class="am-options">
+            <button class="assign-option occupied" id="optOccupied" onclick="applyRoomStatus('occupied')">
+                <i class="fas fa-user"></i> مسكونة
+            </button>
+            <button class="assign-option departed" id="optDeparted" onclick="applyRoomStatus('departed')">
+                <i class="fas fa-person-walking-arrow-right"></i> مغادرة
+            </button>
+        </div>
+        <button class="am-cancel" onclick="closeAssignModal()">إلغاء</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ================================================================
+   إعدادات Supabase
+   ================================================================ */
+const SUPABASE_URL = 'https://qkfzbncbsutmmrjabmki.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_J8XqNl6HUVlRKiRGDqP7vQ_l0j6QWWx';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ================================================================
+   خطوات التنظيف
+   ================================================================ */
+const CLEAN_STEPS = [
+    { key: 'bed_curtain_chair', name: 'السرير والستارة والكرسي', sub: 'ترتيب فرش السرير، تنظيف الستارة، ومسح الكرسي المريح.', icon: 'fa-bed' },
+    { key: 'windows_mirror_shelves', name: 'الشبابيك والمرآة والرفوف', sub: 'تنظيف الشباك (الإطار + اليد + القزاز) ومسح المرآة والرف.', icon: 'fa-window-maximize' },
+    { key: 'lighting_ac', name: 'الإضاءة والمكيف', sub: 'التأكد من عمل اللمبات والليد، وفحص ريموت المكيف وتنظيف الفلتر.', icon: 'fa-lightbulb' },
+    { key: 'hospitality_corner', name: 'ركن الضيافة', sub: 'تنظيف صحن الضيافة، التأكد من الغلاية، الشاي، الأكواب، السكر والمحراك.', icon: 'fa-mug-hot' },
+    { key: 'quran_prayer_mat', name: 'المصحف وسجادة الصلاة', sub: 'التأكد من النظافة والترتيب ووضعهما في مكان مناسب.', icon: 'fa-book-quran' },
+    { key: 'trash_bin', name: 'سلة مهملات الغرفة', sub: 'تفريغ السلة وتنظيفها وتغيير الكيس.', icon: 'fa-trash' },
+    { key: 'sink_accessories', name: 'المغسلة وملحقاتها', sub: 'تنظيف المغسلة، الخلاط، السلة السفلية، وفحص كوع الريحة.', icon: 'fa-sink' },
+    { key: 'shower_area', name: 'منطقة الاستحمام', sub: 'تنظيف المروش، زجاج المروش، الشطاف، والشفاط.', icon: 'fa-shower' },
+    { key: 'toilet_area', name: 'كرسي الحمام ومحيطه', sub: 'تنظيف الكرسي، الفرشة المجاورة، توفير المناديل والمناشف، وترتيب الحذاء.', icon: 'fa-toilet' },
+    { key: 'corridors_shared', name: 'الأسياب والمناطق المشتركة', sub: 'تنظيف المرآة، توفير البرادة و2 قارورة ماء وكاسة، تفريغ سلال الأسياب والمصعد.', icon: 'fa-building' }
+];
+
+const FLOORS = [1, 2, 3, 4, 5, 6, 7, 8];
+
+function getRoomsForFloor(floor) {
+    const rooms = [];
+    if (floor === 8) { for (let i = 1; i <= 4; i++) rooms.push(floor * 100 + i); return rooms; }
+    if (floor === 0) return [];
+    rooms.push(floor * 100 + 1, floor * 100 + 2, floor * 100 + 3);
+    rooms.push(`${floor * 100 + 4}A`, `${floor * 100 + 4}B`);
+    rooms.push(floor * 100 + 5, floor * 100 + 6, floor * 100 + 7, floor * 100 + 8);
+    return rooms;
+}
+
+/* ================================================================
+   الحالة العامة
+   ================================================================ */
+let currentUser = null;
+let currentFloor = 1;
+let currentRoom = null;
+let currentDate = todayStr();
+let assignMode = false;
+let assigningRoom = null;
+
+/* ذاكرة محلية للبيانات المجلوبة من Supabase */
+let allData = {};          // { "YYYY-MM-DD": { "101": {...}, "__status__": {...} } }
+let drafts = {};           // مسودات غير معتمدة: { "101": { steps: {...}, note: "..." } }
+
+function todayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+/* تحميل مسودات الجلسة من localStorage (لكل جهاز) */
+function loadDrafts() {
+    try {
+        const raw = localStorage.getItem(`HMH_DRAFTS_${currentDate}`);
+        drafts = raw ? JSON.parse(raw) : {};
+    } catch (e) { drafts = {}; }
+}
+function saveDrafts() {
+    localStorage.setItem(`HMH_DRAFTS_${currentDate}`, JSON.stringify(drafts));
+}
+
+/* ================================================================
+   تحميل البيانات من Supabase
+   ================================================================ */
+async function fetchDayData(date) {
+    // 1. حالات الغرف
+    const { data: statusRows, error: err1 } = await sb
+        .from('room_status').select('*').eq('date', date);
+    if (err1) { console.error('status fetch', err1); }
+
+    // 2. سجل التنظيف المعتمد
+    const { data: logRows, error: err2 } = await sb
+        .from('room_logs').select('*').eq('date', date)
+        .not('step_key', 'is', null);
+    if (err2) { console.error('logs fetch', err2); }
+
+    const day = { __status__: {} };
+    (statusRows || []).forEach(r => {
+        day.__status__[r.room] = r.status;
+    });
+    (logRows || []).forEach(r => {
+        if (!day[r.room]) day[r.room] = { steps: {}, note: '', cleanedBy: null, approved: false, updatedAt: null };
+        day[r.room].steps[r.step_key] = r.action;
+        day[r.room].approved = true;
+        day[r.room].cleanedBy = r.worker;
+        if (r.note) day[r.room].note = r.note;
+        if (r.created_at) day[r.room].updatedAt = r.created_at;
+    });
+
+    // اكتمال الاعتماد: يجب أن تكون الخطوات 10
+    Object.keys(day).forEach(room => {
+        if (room === '__status__') return;
+        const st = day[room];
+        if (st.steps && Object.keys(st.steps).length >= CLEAN_STEPS.length) {
+            st.approved = true;
+        } else if (st.steps && Object.keys(st.steps).length > 0) {
+            st.approved = false;
+        }
+    });
+
+    allData[date] = day;
+    return day;
+}
+
+/* ================================================================
+   عمليات الكتابة إلى Supabase
+   ================================================================ */
+async function sbSetRoomStatus(room, status, date) {
+    const d = date || currentDate;
+    // upsert (نظراً لقيد unique(date, room))
+    const { error } = await sb.from('room_status').upsert({
+        date: d, room, status, worker: currentUser
+    }, { onConflict: 'date,room' });
+    if (error) { console.error(error); throw error; }
+}
+
+async function sbApproveRoom(room, date, draftSteps, note) {
+    const d = date || currentDate;
+    // حذف أي سجلات سابقة لهذه الغرفة اليوم
+    await sb.from('room_logs').delete().eq('date', d).eq('room', room);
+
+    const rows = CLEAN_STEPS.map(s => ({
+        date: d,
+        room,
+        step_key: s.key,
+        step_name: s.name,
+        action: draftSteps[s.key],
+        worker: currentUser,
+        note: note || null
+    }));
+    const { error } = await sb.from('room_logs').insert(rows);
+    if (error) { console.error(error); throw error; }
+}
+
+async function sbClearAll() {
+    await sb.from('room_logs').delete().neq('id', 0);
+    await sb.from('room_status').delete().neq('id', 0);
+}
+
+/* ================================================================
+   قراءة الحالة (من allData المحمّل)
+   ================================================================ */
+function getRoomState(room, date) {
+    const d = date || currentDate;
+    if (!allData[d]) return null;
+    return allData[d][room] || null;
+}
+function getRoomStatus(room, date) {
+    const d = date || currentDate;
+    if (!allData[d] || !allData[d].__status__) return null;
+    return allData[d].__status__[room] || null;
+}
+function isRoomClean(room, date) {
+    const st = getRoomState(room, date);
+    return !!(st && st.approved && st.steps && Object.keys(st.steps).length >= CLEAN_STEPS.length);
+}
+function getRoomCleaner(room, date) {
+    const st = getRoomState(room, date);
+    return (st && st.approved) ? st.cleanedBy : null;
+}
+
+/* ================================================================
+   واجهة: تحميل/تحديث
+   ================================================================ */
+function showLoading(text) {
+    const o = document.getElementById('loadingOverlay');
+    o.querySelector('.load-text').textContent = text || 'جاري التحميل...';
+    o.classList.add('open');
+}
+function hideLoading() { document.getElementById('loadingOverlay').classList.remove('open'); }
+
+let toastTimer = null;
+function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + (type || '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.className = 'toast ' + (type || ''); }, 3000);
+}
+
+async function refreshData() {
+    showLoading('جاري تحديث البيانات...');
+    try {
+        currentDate = todayStr();
+        await fetchDayData(currentDate);
+        renderFloorPage(currentFloor);
+        showToast('تم تحديث البيانات', 'success');
+    } catch (e) {
+        showToast('فشل التحديث — تحقق من الاتصال', 'error');
+    }
+    hideLoading();
+}
+
+/* ================================================================
+   تسجيل الدخول
+   ================================================================ */
+async function submitLogin() {
+    const val = document.getElementById('userNameInput').value.trim();
+    if (!val) { alert('برجاء إدخال اسمك'); return; }
+    currentUser = val;
+    document.getElementById('loginScreen').classList.add('hidden');
+    await startApp();
+}
+
+function logout() {
+    if (!confirm('هل تريد تسجيل الخروج؟')) return;
+    location.reload();
+}
+
+/* ================================================================
+   وضع تعيين الغرف
+   ================================================================ */
+function toggleAssignMode() {
+    assignMode = !assignMode;
+    const btn = document.getElementById('assignBtn');
+    if (assignMode) {
+        btn.classList.add('active-tab');
+        btn.innerHTML = '<i class="fas fa-check"></i> إنهاء التعيين';
+    } else {
+        btn.classList.remove('active-tab');
+        btn.innerHTML = '<i class="fas fa-user-tag"></i> تعيين الغرف';
+    }
+    renderFloorPage(currentFloor);
+}
+
+function openAssignModal(room) {
+    assigningRoom = room;
+    document.getElementById('assignModalTitle').textContent = `تعيين حالة الغرفة ${room}`;
+    const status = getRoomStatus(room);
+    document.getElementById('optOccupied').classList.toggle('active', status === 'occupied');
+    document.getElementById('optDeparted').classList.toggle('active', status === 'departed');
+    document.getElementById('assignModal').classList.add('open');
+}
+
+function closeAssignModal() {
+    assigningRoom = null;
+    document.getElementById('assignModal').classList.remove('open');
+}
+
+async function applyRoomStatus(status) {
+    if (!assigningRoom) return;
+    const room = assigningRoom;
+    closeAssignModal();
+    showLoading('جاري الحفظ...');
+    try {
+        await sbSetRoomStatus(room, status);
+        // تحديث محلي
+        if (!allData[currentDate]) allData[currentDate] = { __status__: {} };
+        if (!allData[currentDate].__status__) allData[currentDate].__status__ = {};
+        allData[currentDate].__status__[room] = status;
+        renderFloorPage(currentFloor);
+        showToast('تم تعيين حالة الغرفة', 'success');
+    } catch (e) {
+        showToast('فشل الحفظ — تحقق من الاتصال', 'error');
+    }
+    hideLoading();
+}
+
+/* ================================================================
+   عرض الواجهة
+   ================================================================ */
+function renderNav() {
+    const nav = document.getElementById('buildingsNav');
+    let html = `<button class="building-tab floor-zero ${currentFloor === 0 ? 'active' : ''}" onclick="selectFloor(0)"><i class="fas fa-chart-column"></i> الدور 0</button>`;
+    html += FLOORS.map(f => `<button class="building-tab ${f === currentFloor ? 'active' : ''}" onclick="selectFloor(${f})">الدور ${f}</button>`).join('');
+    nav.innerHTML = html;
+}
+
+async function selectFloor(f) {
+    currentFloor = f;
+    renderNav();
+    if (f === 0) {
+        // الدور 0 يحتاج بيانات كل الأدوار (نفس اليوم كافٍ لأنه يحتسب من allData)
+        renderFloorPage(f);
+    } else {
+        renderFloorPage(f);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderFloorPage(floor) {
+    const welcomeCard = document.getElementById('welcomeCard');
+    const greetHello = document.getElementById('greetHello');
+    const statusSummary = document.getElementById('statusSummary');
+    const floorZeroContent = document.getElementById('floorZeroContent');
+    const roomsGrid = document.getElementById('roomsGrid');
+
+    if (floor === 0) {
+        welcomeCard.classList.remove('assign-mode');
+        greetHello.textContent = '📊 إحصائيات شاملة';
+        document.getElementById('greetName').textContent = `جميع الأدوار الثمانية — ${currentUser || ''}`;
+        statusSummary.style.display = 'none';
+        roomsGrid.style.display = 'none';
+        floorZeroContent.style.display = 'block';
+        renderFloorZero();
+        return;
+    }
+
+    floorZeroContent.style.display = 'none';
+    statusSummary.style.display = 'grid';
+    roomsGrid.style.display = 'grid';
+
+    const rooms = getRoomsForFloor(floor);
+    if (assignMode) {
+        welcomeCard.classList.add('assign-mode');
+        greetHello.textContent = '🏷️ وضع تعيين الغرف — الدور';
+        document.getElementById('greetName').textContent = `${floor} — اضغط على الغرفة لتعيين حالتها`;
+    } else {
+        welcomeCard.classList.remove('assign-mode');
+        greetHello.textContent = '🏨 الدور';
+        document.getElementById('greetName').textContent = `الدور ${floor} — ${currentUser || ''}`;
+    }
+
+    let cleanCount = 0, occupiedCount = 0, departedCount = 0, pendingCount = 0;
+    rooms.forEach(room => {
+        const status = getRoomStatus(room);
+        const clean = isRoomClean(room);
+        if (clean) cleanCount++;
+        else if (status === 'occupied') occupiedCount++;
+        else if (status === 'departed') departedCount++;
+        else pendingCount++;
+    });
+    statusSummary.innerHTML = `
+        <div class="ss-item clean"><div class="ss-count">${cleanCount}</div><div class="ss-label">نظيفة</div></div>
+        <div class="ss-item occupied"><div class="ss-count">${occupiedCount}</div><div class="ss-label">مسكونة</div></div>
+        <div class="ss-item departed"><div class="ss-count">${departedCount}</div><div class="ss-label">مغادرة</div></div>
+        <div class="ss-item pending"><div class="ss-count">${pendingCount}</div><div class="ss-label">غير معينة</div></div>
+    `;
+
+    roomsGrid.innerHTML = rooms.map(room => {
+        const status = getRoomStatus(room);
+        const clean = isRoomClean(room);
+        const cleaner = getRoomCleaner(room);
+        const st = getRoomState(room);
+        const draft = drafts[room];
+        const steps = (st && st.approved && st.steps) ? st.steps : (draft && draft.steps ? draft.steps : {});
+        let doneCount = 0, skipCount = 0;
+        Object.values(steps).forEach(v => {
+            if (v === 'done') doneCount++;
+            else if (v === 'skip') skipCount++;
+        });
+        const completed = doneCount + skipCount;
+        const total = CLEAN_STEPS.length;
+
+        let cardClass = '', badgeClass = 'pending', badgeText = 'غير معينة';
+        if (clean) { cardClass = 'clean'; badgeClass = 'ok'; badgeText = 'نظيفة'; }
+        else if (status === 'occupied') { cardClass = 'occupied-room'; badgeClass = 'occupied'; badgeText = 'مسكونة'; }
+        else if (status === 'departed') { cardClass = 'departed-room'; badgeClass = 'departed'; badgeText = 'مغادرة'; }
+
+        if (!clean && completed > 0) badgeText = `${badgeText} • ${completed}/${total}`;
+
+        const onclick = assignMode ? `openAssignModal('${room}')` : `confirmCleanRoom('${room}')`;
+        const cleanerHtml = clean && cleaner ? `<div class="room-cleaner"><i class="fas fa-user-check"></i> ${escapeHtml(cleaner)}</div>` : '';
+
+        return `
+            <div class="room-card ${cardClass}" onclick="${onclick}">
+                <div class="room-badge ${badgeClass}">${badgeText}</div>
+                <div class="room-number">${room}</div>
+                <div class="room-label">غرفة فندقية</div>
+                ${cleanerHtml}
+            </div>
+        `;
+    }).join('');
+}
+
+/* الدور 0: إحصائيات كل الأدوار */
+function renderFloorZero() {
+    const grand = { total: 0, clean: 0, occupied: 0, departed: 0, pending: 0 };
+    let cardsHtml = '';
+    FLOORS.forEach(floor => {
+        const rooms = getRoomsForFloor(floor);
+        let c = 0, o = 0, d = 0, p = 0;
+        rooms.forEach(room => {
+            const status = getRoomStatus(room);
+            const clean = isRoomClean(room);
+            if (clean) c++;
+            else if (status === 'occupied') o++;
+            else if (status === 'departed') d++;
+            else p++;
+        });
+        grand.total += rooms.length; grand.clean += c; grand.occupied += o; grand.departed += d; grand.pending += p;
+        cardsHtml += `
+            <div class="f0-card">
+                <div class="f0-floor">الدور ${floor}</div>
+                <div class="f0-total">${rooms.length} غرفة</div>
+                <div class="f0-rows">
+                    <div class="f0-row clean"><span class="lbl">نظيفة</span><span class="val">${c}</span></div>
+                    <div class="f0-row occupied"><span class="lbl">مسكونة</span><span class="val">${o}</span></div>
+                    <div class="f0-row departed"><span class="lbl">مغادرة</span><span class="val">${d}</span></div>
+                    <div class="f0-row pending"><span class="lbl">غير معينة</span><span class="val">${p}</span></div>
+                </div>
+            </div>`;
+    });
+    document.getElementById('grandTotal').innerHTML = `
+        <div class="gt-title">📊 الإجمالي العام لكل الأدوار</div>
+        <div class="gt-grid">
+            <div class="gt-item total"><div class="gt-num">${grand.total}</div><div class="gt-lbl">إجمالي الغرف</div></div>
+            <div class="gt-item clean"><div class="gt-num">${grand.clean}</div><div class="gt-lbl">نظيفة</div></div>
+            <div class="gt-item occupied"><div class="gt-num">${grand.occupied}</div><div class="gt-lbl">مسكونة</div></div>
+            <div class="gt-item departed"><div class="gt-num">${grand.departed}</div><div class="gt-lbl">مغادرة</div></div>
+            <div class="gt-item pending"><div class="gt-num">${grand.pending}</div><div class="gt-lbl">غير معينة</div></div>
+        </div>`;
+    document.getElementById('floorZeroStats').innerHTML = cardsHtml;
+}
+
+/* ================================================================
+   تأكيد قبل التنظيف
+   ================================================================ */
+function confirmCleanRoom(room) {
+    const status = getRoomStatus(room);
+    if (status === 'occupied') { openRoomModal(room); return; }
+    if (isRoomClean(room)) { openRoomModal(room); return; }
+    if (confirm(`هل تريد تنظيف الغرفة ${room}؟`)) openRoomModal(room);
+}
+
+/* ================================================================
+   نافذة الغرفة
+   ================================================================ */
+function openRoomModal(room) {
+    const status = getRoomStatus(room);
+    currentRoom = room;
+    document.getElementById('modalRoomTitle').textContent = `الغرفة ${room}`;
+    if (status === 'occupied') {
+        document.getElementById('roomModalBody').innerHTML = `
+            <div class="occupied-msg">
+                <i class="fas fa-user-lock"></i>
+                <div class="om-title">الغرفة مسكونة</div>
+                <div class="om-sub">لا يمكن تنظيف هذه الغرفة لأنها مسكونة حالياً.<br>يرجى تعيين حالتها إلى "مغادرة" أولاً من زر "تعيين الغرف".</div>
+            </div>`;
+        document.getElementById('roomModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        return;
+    }
+    renderRoomModalBody(room);
+    document.getElementById('roomModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+
+function renderRoomModalBody(room) {
+    const body = document.getElementById('roomModalBody');
+    const st = getRoomState(room) || { steps: {}, note: '', cleanedBy: null, approved: false };
+    const approved = st.approved === true;
+    const cleaner = st.cleanedBy || null;
+
+    if (approved) {
+        const steps = st.steps || {};
+        const note = st.note || '';
+        const stepsHtml = CLEAN_STEPS.map(s => {
+            const state = steps[s.key] || null;
+            const cls = state === 'done' ? 'done' : state === 'skip' ? 'skipped' : '';
+            const label = state === 'done' ? 'تمت' : state === 'skip' ? 'متجاوزة' : '—';
+            return `
+                <div class="step-row ${cls}">
+                    <div class="item-icon"><i class="fas ${s.icon}"></i></div>
+                    <div class="item-body">
+                        <div class="item-name">${s.name}</div>
+                        <div class="item-sub">${s.sub}</div>
+                        <div style="margin-top:8px;font-size:12px;font-weight:800;color:${state === 'done' ? '#4ade80' : '#fbbf24'};">
+                            ${state === 'done' ? '✅' : '⏭️'} ${label}
+                        </div>
+                    </div>
+                </div>`;
+        }).join('');
+        body.innerHTML = `
+            <div class="clean-msg">
+                <i class="fas fa-circle-check"></i>
+                <div class="cm-title">الغرفة نظيفة</div>
+                <div class="cm-sub">تم اعتماد تنظيف هذه الغرفة بواسطة<br><strong style="color:#4ade80;">${escapeHtml(cleaner || '')}</strong></div>
+            </div>
+            <div class="room-notes-box" style="margin-top:14px;">
+                <label><i class="fas fa-pen"></i> ملاحظات الغرفة</label>
+                <textarea readonly style="opacity:0.8;">${escapeHtml(note)}</textarea>
+            </div>
+            ${stepsHtml}`;
+        return;
+    }
+
+    const draft = drafts[room] || { steps: {}, note: '' };
+    const dsteps = draft.steps || {};
+    const dnote = draft.note || '';
+    let doneCount = 0, skipCount = 0;
+    CLEAN_STEPS.forEach(s => {
+        if (dsteps[s.key] === 'done') doneCount++;
+        else if (dsteps[s.key] === 'skip') skipCount++;
+    });
+    const completed = doneCount + skipCount;
+    const total = CLEAN_STEPS.length;
+
+    const summaryHtml = `
+        <div class="room-modal-summary">
+            <div class="rms-label">📋 حالة التنظيف</div>
+            <span class="rms-badge ${completed >= total ? 'all-ok' : 'has-notes'}">
+                <i class="fas ${completed >= total ? 'fa-circle-check' : 'fa-spinner'}"></i>
+                ${completed} / ${total}
+            </span>
+        </div>`;
+
+    const stepsHtml = CLEAN_STEPS.map(s => {
+        const state = dsteps[s.key] || null;
+        const cls = state === 'done' ? 'done' : state === 'skip' ? 'skipped' : '';
+        return `
+            <div class="step-row ${cls}">
+                <div class="item-icon"><i class="fas ${s.icon}"></i></div>
+                <div class="item-body">
+                    <div class="item-name">${s.name}</div>
+                    <div class="item-sub">${s.sub}</div>
+                    <div class="step-actions">
+                        <button class="step-btn done-btn ${state === 'done' ? 'active' : ''}"
+                            onclick="handleDraftStep('${room}','${s.key}','done')">
+                            <i class="fas fa-check"></i> تمت
+                        </button>
+                        <button class="step-btn skip-btn ${state === 'skip' ? 'active' : ''}"
+                            onclick="handleDraftStep('${room}','${s.key}','skip')">
+                            <i class="fas fa-forward"></i> متجاوزة
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+    }).join('');
+
+    const notesHtml = `
+        <div class="room-notes-box">
+            <label><i class="fas fa-pen"></i> ملاحظات الغرفة</label>
+            <textarea id="roomNoteInput" placeholder="اكتب أي ملاحظات بخصوص هذه الغرفة..." onblur="handleNoteBlur('${room}')">${escapeHtml(dnote)}</textarea>
+        </div>`;
+
+    const canApprove = completed >= total;
+    const approveHtml = `
+        <div class="approve-bar">
+            <button class="approve-btn" ${canApprove ? '' : 'disabled'} onclick="handleApprove('${room}')">
+                <i class="fas fa-check-double"></i> اعتماد التنظيف
+            </button>
+            <div class="approve-hint ${canApprove ? '' : 'pending'}">
+                ${canApprove ? '✅ جميع الخطوات محددة — اضغط للاعتماد' : `⚠️ يجب تحديد (تمت / متجاوزة) لكل الخطوات العشر (${completed}/${total})`}
+            </div>
+        </div>`;
+
+    body.innerHTML = summaryHtml + notesHtml + stepsHtml + approveHtml;
+}
+
+function handleDraftStep(room, stepKey, action) {
+    if (!drafts[room]) drafts[room] = { steps: {}, note: '' };
+    if (!drafts[room].steps) drafts[room].steps = {};
+    drafts[room].steps[stepKey] = action;
+    saveDrafts();
+    renderRoomModalBody(room);
+}
+
+function handleNoteBlur(room) {
+    const el = document.getElementById('roomNoteInput');
+    if (!el) return;
+    if (!drafts[room]) drafts[room] = { steps: {}, note: '' };
+    drafts[room].note = el.value;
+    saveDrafts();
+}
+
+async function handleApprove(room) {
+    const draft = drafts[room];
+    if (!draft || !draft.steps) { showToast('لا توجد خطوات محددة', 'error'); return; }
+    for (const s of CLEAN_STEPS) {
+        if (draft.steps[s.key] !== 'done' && draft.steps[s.key] !== 'skip') {
+            showToast('يجب تحديد كل الخطوات العشر', 'error');
+            return;
+        }
+    }
+    showLoading('جاري اعتماد التنظيف...');
+    try {
+        await sbApproveRoom(room, currentDate, draft.steps, draft.note || '');
+        // تحديث محلي
+        if (!allData[currentDate]) allData[currentDate] = { __status__: {} };
+        if (!allData[currentDate][room]) allData[currentDate][room] = { steps: {}, note: '', cleanedBy: null, approved: false };
+        allData[currentDate][room].steps = { ...draft.steps };
+        allData[currentDate][room].note = draft.note || '';
+        allData[currentDate][room].cleanedBy = currentUser;
+        allData[currentDate][room].approved = true;
+        // حذف المسودة
+        delete drafts[room];
+        saveDrafts();
+        renderRoomModalBody(room);
+        renderFloorPage(currentFloor);
+        showToast('تم اعتماد التنظيف بنجاح', 'success');
+    } catch (e) {
+        showToast('فشل الاعتماد — تحقق من الاتصال', 'error');
+    }
+    hideLoading();
+}
+
+function closeRoomModal() {
+    document.getElementById('roomModal').classList.remove('open');
+    document.body.style.overflow = '';
+    currentRoom = null;
+    renderFloorPage(currentFloor);
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { closeRoomModal(); closeAssignModal(); }
+});
+
+/* ================================================================
+   صفحة الجدول
+   ================================================================ */
+function openDataPage() {
+    renderDataPage();
+    document.getElementById('dataPage').classList.add('open');
+    document.body.style.overflow = 'hidden';
+}
+function closeDataPage() {
+    document.getElementById('dataPage').classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+async function renderDataPage() {
+    const body = document.getElementById('dataPageBody');
+    body.innerHTML = `<div class="data-empty"><i class="fas fa-spinner fa-spin" style="font-size:28px;display:block;margin-bottom:10px;"></i>جاري التحميل...</div>`;
+
+    const filterDate = document.getElementById('filterDate').value;
+    let query = sb.from('room_logs').select('*').not('step_key', 'is', null);
+    if (filterDate) query = query.eq('date', filterDate);
+    const { data, error } = await query.order('date', { ascending: false }).order('room', { ascending: true }).order('id', { ascending: true });
+
+    if (error) {
+        body.innerHTML = `<div class="data-empty">فشل التحميل — تحقق من الاتصال</div>`;
+        return;
+    }
+    if (!data || data.length === 0) {
+        body.innerHTML = `<div class="data-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد بيانات معتمدة بعد</div>`;
+        return;
+    }
+
+    // ترتيب الخطوات حسب CLEAN_STEPS
+    const orderMap = {};
+    CLEAN_STEPS.forEach((s, i) => orderMap[s.key] = i);
+    data.sort((a, b) => {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        if (a.room !== b.room) return a.room.localeCompare(b.room, 'ar', { numeric: true });
+        return (orderMap[a.step_key] || 0) - (orderMap[b.step_key] || 0);
+    });
+
+    body.innerHTML = `
+        <table class="data-table">
+            <thead><tr>
+                <th>التاريخ</th><th>الوقت</th><th>الغرفة</th><th>الخطوة</th><th>الزر</th><th>الاسم</th>
+            </tr></thead>
+            <tbody>
+                ${data.map(r => `
+                    <tr>
+                        <td>${escapeHtml(r.date)}</td>
+                        <td>${escapeHtml(formatTime(r.created_at))}</td>
+                        <td>${escapeHtml(r.room)}</td>
+                        <td>${escapeHtml(r.step_name || r.step_key)}</td>
+                        <td class="${r.action === 'done' ? 'done' : 'skip'}">${r.action === 'done' ? 'تمت' : 'متجاوزة'}</td>
+                        <td>${escapeHtml(r.worker || '')}</td>
+                    </tr>`).join('')}
+            </tbody>
+        </table>`;
+}
+
+function formatTime(iso) {
+    try {
+        const d = new Date(iso);
+        return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+    } catch (e) { return ''; }
+}
+
+async function exportCSV() {
+    const filterDate = document.getElementById('filterDate').value;
+    let query = sb.from('room_logs').select('*').not('step_key', 'is', null);
+    if (filterDate) query = query.eq('date', filterDate);
+    const { data, error } = await query.order('date', { ascending: false });
+    if (error || !data) { showToast('فشل التصدير', 'error'); return; }
+    const orderMap = {};
+    CLEAN_STEPS.forEach((s, i) => orderMap[s.key] = i);
+    data.sort((a, b) => {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        if (a.room !== b.room) return a.room.localeCompare(b.room, 'ar', { numeric: true });
+        return (orderMap[a.step_key] || 0) - (orderMap[b.step_key] || 0);
+    });
+    const rows = [['التاريخ','الوقت','الغرفة','الخطوة','الزر','الاسم']];
+    data.forEach(r => rows.push([
+        r.date, formatTime(r.created_at), r.room, r.step_name || r.step_key,
+        r.action === 'done' ? 'تمت' : 'متجاوزة', r.worker || ''
+    ]));
+    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `HMH_ROOMS_${todayStr()}.csv`;
+    a.click();
+}
+
+async function clearAllData() {
+    if (!confirm('سيتم مسح كل البيانات نهائياً من قاعدة البيانات. هل أنت متأكد؟')) return;
+    showLoading('جاري المسح...');
+    try {
+        await sbClearAll();
+        allData = {};
+        drafts = {};
+        saveDrafts();
+        renderDataPage();
+        renderFloorPage(currentFloor);
+        showToast('تم مسح كل البيانات', 'success');
+    } catch (e) {
+        showToast('فشل المسح', 'error');
+    }
+    hideLoading();
+}
+
+/* ================================================================
+   أدوات
+   ================================================================ */
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str).replace(/[&<>"]/g, m => m === '&' ? '&amp;' : m === '<' ? '&lt;' : m === '>' ? '&gt;' : '&quot;');
+}
+
+/* ================================================================
+   الإقلاع
+   ================================================================ */
+async function startApp() {
+    currentDate = todayStr();
+    loadDrafts();
+    showLoading('جاري تحميل البيانات...');
+    try {
+        await fetchDayData(currentDate);
+    } catch (e) {
+        console.error(e);
+        showToast('فشل تحميل البيانات — تحقق من الاتصال', 'error');
+    }
+    hideLoading();
+    renderNav();
+    renderFloorPage(currentFloor);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    const inp = document.getElementById('userNameInput');
+    if (inp) {
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitLogin(); });
+        inp.focus();
+    }
+});
+</script>
+</body>
+</html>
