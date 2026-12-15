@@ -32,7 +32,7 @@
     .app-header .brand { display: flex; align-items: center; gap: 10px; }
     .app-header .brand svg { width: 70px; height: auto; }
     .app-header .brand .brand-text { font-size: 15px; font-weight: 800; color: #fbbf24; }
-    .app-header .header-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .app-header .header-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
     .header-btn {
         background: #141928; border: 1.5px solid #232a3d; color: #94a3b8;
         padding: 7px 12px; border-radius: 6px; font-family: inherit;
@@ -42,6 +42,14 @@
     .header-btn:hover { border-color: #fbbf24; color: #fbbf24; }
     .header-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
     .header-btn.active-tab { border-color: #fbbf24; color: #fbbf24; background: rgba(251,191,36,0.1); }
+
+    .live-dot {
+        display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+        background: #22c55e; box-shadow: 0 0 6px #22c55e;
+        animation: pulse 1.6s infinite;
+    }
+    .live-dot.off { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .buildings-nav {
         position: sticky; top: 57px; z-index: 45; background: #0a0d18;
@@ -293,7 +301,6 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<!-- صفحة الدخول -->
 <div class="login-screen" id="loginScreen">
     <div class="login-logo">
         <svg viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg" aria-label="شعار فندق حياة المدينة">
@@ -315,7 +322,6 @@
     </div>
 </div>
 
-<!-- الهيدر -->
 <div class="app-header">
     <div class="brand">
         <svg viewBox="0 0 1000 550" xmlns="http://www.w3.org/2000/svg" aria-label="شعار فندق حياة المدينة">
@@ -331,6 +337,7 @@
         <div class="brand-text">قائمة تنظيف الغرف</div>
     </div>
     <div class="header-actions">
+        <span id="liveIndicator" title="حالة الاتصال اللحظي"><span class="live-dot off"></span></span>
         <button class="header-btn" onclick="refreshData()"><i class="fas fa-rotate"></i> تحديث</button>
         <button class="header-btn" id="assignBtn" onclick="toggleAssignMode()"><i class="fas fa-user-tag"></i> تعيين الغرف</button>
         <button class="header-btn" onclick="openDataPage()"><i class="fas fa-table"></i> الجدول</button>
@@ -445,16 +452,17 @@ let currentDate = todayStr();
 let assignMode = false;
 let assigningRoom = null;
 
-/* ذاكرة محلية للبيانات المجلوبة من Supabase */
-let allData = {};          // { "YYYY-MM-DD": { "101": {...}, "__status__": {...} } }
-let drafts = {};           // مسودات غير معتمدة: { "101": { steps: {...}, note: "..." } }
+let allData = {};
+let drafts = {};
+
+let realtimeChannel = null;
+let realtimeDebounce = null;
 
 function todayStr() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
-/* تحميل مسودات الجلسة من localStorage (لكل جهاز) */
 function loadDrafts() {
     try {
         const raw = localStorage.getItem(`HMH_DRAFTS_${currentDate}`);
@@ -466,42 +474,32 @@ function saveDrafts() {
 }
 
 /* ================================================================
-   تحميل البيانات من Supabase
+   Supabase — قراءة
    ================================================================ */
 async function fetchDayData(date) {
-    // 1. حالات الغرف
     const { data: statusRows, error: err1 } = await sb
         .from('room_status').select('*').eq('date', date);
-    if (err1) { console.error('status fetch', err1); }
+    if (err1) console.error('status fetch', err1);
 
-    // 2. سجل التنظيف المعتمد
     const { data: logRows, error: err2 } = await sb
         .from('room_logs').select('*').eq('date', date)
         .not('step_key', 'is', null);
-    if (err2) { console.error('logs fetch', err2); }
+    if (err2) console.error('logs fetch', err2);
 
     const day = { __status__: {} };
-    (statusRows || []).forEach(r => {
-        day.__status__[r.room] = r.status;
-    });
+    (statusRows || []).forEach(r => { day.__status__[r.room] = r.status; });
     (logRows || []).forEach(r => {
         if (!day[r.room]) day[r.room] = { steps: {}, note: '', cleanedBy: null, approved: false, updatedAt: null };
         day[r.room].steps[r.step_key] = r.action;
-        day[r.room].approved = true;
         day[r.room].cleanedBy = r.worker;
         if (r.note) day[r.room].note = r.note;
         if (r.created_at) day[r.room].updatedAt = r.created_at;
     });
 
-    // اكتمال الاعتماد: يجب أن تكون الخطوات 10
     Object.keys(day).forEach(room => {
         if (room === '__status__') return;
         const st = day[room];
-        if (st.steps && Object.keys(st.steps).length >= CLEAN_STEPS.length) {
-            st.approved = true;
-        } else if (st.steps && Object.keys(st.steps).length > 0) {
-            st.approved = false;
-        }
+        st.approved = st.steps && Object.keys(st.steps).length >= CLEAN_STEPS.length;
     });
 
     allData[date] = day;
@@ -509,11 +507,10 @@ async function fetchDayData(date) {
 }
 
 /* ================================================================
-   عمليات الكتابة إلى Supabase
+   Supabase — كتابة
    ================================================================ */
 async function sbSetRoomStatus(room, status, date) {
     const d = date || currentDate;
-    // upsert (نظراً لقيد unique(date, room))
     const { error } = await sb.from('room_status').upsert({
         date: d, room, status, worker: currentUser
     }, { onConflict: 'date,room' });
@@ -522,20 +519,16 @@ async function sbSetRoomStatus(room, status, date) {
 
 async function sbApproveRoom(room, date, draftSteps, note) {
     const d = date || currentDate;
-    // حذف أي سجلات سابقة لهذه الغرفة اليوم
-    await sb.from('room_logs').delete().eq('date', d).eq('room', room);
+    const { error: delError } = await sb
+        .from('room_logs').delete().eq('date', d).eq('room', room);
+    if (delError) { console.error('DELETE error:', delError); throw delError; }
 
     const rows = CLEAN_STEPS.map(s => ({
-        date: d,
-        room,
-        step_key: s.key,
-        step_name: s.name,
-        action: draftSteps[s.key],
-        worker: currentUser,
-        note: note || null
+        date: d, room, step_key: s.key, step_name: s.name,
+        action: draftSteps[s.key], worker: currentUser, note: note || null
     }));
-    const { error } = await sb.from('room_logs').insert(rows);
-    if (error) { console.error(error); throw error; }
+    const { error: insError } = await sb.from('room_logs').insert(rows);
+    if (insError) { console.error('INSERT error:', insError); throw insError; }
 }
 
 async function sbClearAll() {
@@ -544,7 +537,7 @@ async function sbClearAll() {
 }
 
 /* ================================================================
-   قراءة الحالة (من allData المحمّل)
+   قراءة الحالة المحلية
    ================================================================ */
 function getRoomState(room, date) {
     const d = date || currentDate;
@@ -563,6 +556,60 @@ function isRoomClean(room, date) {
 function getRoomCleaner(room, date) {
     const st = getRoomState(room, date);
     return (st && st.approved) ? st.cleanedBy : null;
+}
+
+/* ================================================================
+   Realtime — مزامنة لحظية بين الأجهزة
+   ================================================================ */
+function setLiveIndicator(connected) {
+    const el = document.getElementById('liveIndicator');
+    if (!el) return;
+    const dot = el.querySelector('.live-dot');
+    if (dot) {
+        dot.classList.toggle('off', !connected);
+        el.title = connected ? 'الاتصال اللحظي نشط' : 'الاتصال اللحظي غير نشط';
+    }
+}
+
+function startRealtime() {
+    if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
+    setLiveIndicator(false);
+
+    realtimeChannel = sb
+        .channel('hmh-realtime-' + currentDate)
+        .on('postgres_changes',
+            { event: '*', schema: 'public', table: 'room_logs', filter: `date=eq.${currentDate}` },
+            (payload) => handleRealtimeChange('room_logs', payload)
+        )
+        .on('postgres_changes',
+            { event: '*', schema: 'public', table: 'room_status', filter: `date=eq.${currentDate}` },
+            (payload) => handleRealtimeChange('room_status', payload)
+        )
+        .subscribe((status) => {
+            console.log('Realtime status:', status);
+            setLiveIndicator(status === 'SUBSCRIBED');
+        });
+}
+
+function handleRealtimeChange(table, payload) {
+    clearTimeout(realtimeDebounce);
+    realtimeDebounce = setTimeout(async () => {
+        try {
+            await fetchDayData(currentDate);
+            const modalOpen = document.getElementById('roomModal').classList.contains('open');
+            if (modalOpen && currentRoom) {
+                const st = getRoomState(currentRoom);
+                if (st && st.approved) renderRoomModalBody(currentRoom);
+            } else {
+                renderFloorPage(currentFloor);
+            }
+            if (document.getElementById('dataPage').classList.contains('open')) {
+                renderDataPage();
+            }
+        } catch (e) {
+            console.error('Realtime refresh error:', e);
+        }
+    }, 300);
 }
 
 /* ================================================================
@@ -589,6 +636,7 @@ async function refreshData() {
     try {
         currentDate = todayStr();
         await fetchDayData(currentDate);
+        startRealtime();
         renderFloorPage(currentFloor);
         showToast('تم تحديث البيانات', 'success');
     } catch (e) {
@@ -610,11 +658,12 @@ async function submitLogin() {
 
 function logout() {
     if (!confirm('هل تريد تسجيل الخروج؟')) return;
+    if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
     location.reload();
 }
 
 /* ================================================================
-   وضع تعيين الغرف
+   تعيين حالة الغرف
    ================================================================ */
 function toggleAssignMode() {
     assignMode = !assignMode;
@@ -650,7 +699,6 @@ async function applyRoomStatus(status) {
     showLoading('جاري الحفظ...');
     try {
         await sbSetRoomStatus(room, status);
-        // تحديث محلي
         if (!allData[currentDate]) allData[currentDate] = { __status__: {} };
         if (!allData[currentDate].__status__) allData[currentDate].__status__ = {};
         allData[currentDate].__status__[room] = status;
@@ -672,15 +720,10 @@ function renderNav() {
     nav.innerHTML = html;
 }
 
-async function selectFloor(f) {
+function selectFloor(f) {
     currentFloor = f;
     renderNav();
-    if (f === 0) {
-        // الدور 0 يحتاج بيانات كل الأدوار (نفس اليوم كافٍ لأنه يحتسب من allData)
-        renderFloorPage(f);
-    } else {
-        renderFloorPage(f);
-    }
+    renderFloorPage(f);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -741,10 +784,7 @@ function renderFloorPage(floor) {
         const draft = drafts[room];
         const steps = (st && st.approved && st.steps) ? st.steps : (draft && draft.steps ? draft.steps : {});
         let doneCount = 0, skipCount = 0;
-        Object.values(steps).forEach(v => {
-            if (v === 'done') doneCount++;
-            else if (v === 'skip') skipCount++;
-        });
+        Object.values(steps).forEach(v => { if (v === 'done') doneCount++; else if (v === 'skip') skipCount++; });
         const completed = doneCount + skipCount;
         const total = CLEAN_STEPS.length;
 
@@ -769,7 +809,6 @@ function renderFloorPage(floor) {
     }).join('');
 }
 
-/* الدور 0: إحصائيات كل الأدوار */
 function renderFloorZero() {
     const grand = { total: 0, clean: 0, occupied: 0, departed: 0, pending: 0 };
     let cardsHtml = '';
@@ -965,21 +1004,18 @@ async function handleApprove(room) {
     if (!draft || !draft.steps) { showToast('لا توجد خطوات محددة', 'error'); return; }
     for (const s of CLEAN_STEPS) {
         if (draft.steps[s.key] !== 'done' && draft.steps[s.key] !== 'skip') {
-            showToast('يجب تحديد كل الخطوات العشر', 'error');
-            return;
+            showToast('يجب تحديد كل الخطوات العشر', 'error'); return;
         }
     }
     showLoading('جاري اعتماد التنظيف...');
     try {
         await sbApproveRoom(room, currentDate, draft.steps, draft.note || '');
-        // تحديث محلي
         if (!allData[currentDate]) allData[currentDate] = { __status__: {} };
         if (!allData[currentDate][room]) allData[currentDate][room] = { steps: {}, note: '', cleanedBy: null, approved: false };
         allData[currentDate][room].steps = { ...draft.steps };
         allData[currentDate][room].note = draft.note || '';
         allData[currentDate][room].cleanedBy = currentUser;
         allData[currentDate][room].approved = true;
-        // حذف المسودة
         delete drafts[room];
         saveDrafts();
         renderRoomModalBody(room);
@@ -1024,16 +1060,12 @@ async function renderDataPage() {
     if (filterDate) query = query.eq('date', filterDate);
     const { data, error } = await query.order('date', { ascending: false }).order('room', { ascending: true }).order('id', { ascending: true });
 
-    if (error) {
-        body.innerHTML = `<div class="data-empty">فشل التحميل — تحقق من الاتصال</div>`;
-        return;
-    }
+    if (error) { body.innerHTML = `<div class="data-empty">فشل التحميل — تحقق من الاتصال</div>`; return; }
     if (!data || data.length === 0) {
         body.innerHTML = `<div class="data-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد بيانات معتمدة بعد</div>`;
         return;
     }
 
-    // ترتيب الخطوات حسب CLEAN_STEPS
     const orderMap = {};
     CLEAN_STEPS.forEach((s, i) => orderMap[s.key] = i);
     data.sort((a, b) => {
@@ -1099,9 +1131,7 @@ async function clearAllData() {
     showLoading('جاري المسح...');
     try {
         await sbClearAll();
-        allData = {};
-        drafts = {};
-        saveDrafts();
+        allData = {}; drafts = {}; saveDrafts();
         renderDataPage();
         renderFloorPage(currentFloor);
         showToast('تم مسح كل البيانات', 'success');
@@ -1135,6 +1165,7 @@ async function startApp() {
     hideLoading();
     renderNav();
     renderFloorPage(currentFloor);
+    startRealtime();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
