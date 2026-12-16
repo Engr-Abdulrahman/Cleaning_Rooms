@@ -40,7 +40,6 @@
         display: flex; align-items: center; gap: 6px;
     }
     .header-btn:hover { border-color: #fbbf24; color: #fbbf24; }
-    .header-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
 
     .live-dot {
         display: inline-block; width: 8px; height: 8px; border-radius: 50%;
@@ -87,18 +86,19 @@
     .welcome-card.assign-mode { background: linear-gradient(135deg, #1f1428, #141928); border-color: rgba(168,85,247,0.3); }
 
     .status-summary {
-        display: grid; grid-template-columns: repeat(4, 1fr);
+        display: grid; grid-template-columns: repeat(5, 1fr);
         gap: 8px; margin-bottom: 14px;
     }
     .status-summary .ss-item {
-        background: #0a0d18; border-radius: 8px; padding: 10px 6px;
+        background: #0a0d18; border-radius: 8px; padding: 10px 4px;
         text-align: center; border: 1px solid rgba(255,255,255,0.06);
     }
-    .status-summary .ss-item .ss-count { font-size: 20px; font-weight: 800; line-height: 1.1; }
-    .status-summary .ss-item .ss-label { font-size: 10.5px; font-weight: 700; color: #94a3b8; margin-top: 3px; }
+    .status-summary .ss-item .ss-count { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .status-summary .ss-item .ss-label { font-size: 9.5px; font-weight: 700; color: #94a3b8; margin-top: 3px; }
     .status-summary .ss-item.clean .ss-count { color: #4ade80; }
     .status-summary .ss-item.occupied .ss-count { color: #f87171; }
     .status-summary .ss-item.departed .ss-count { color: #60a5fa; }
+    .status-summary .ss-item.maintenance .ss-count { color: #facc15; }
     .status-summary .ss-item.pending .ss-count { color: #94a3b8; }
 
     .rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -118,9 +118,20 @@
     .room-card .room-status-text.clean { color: #4ade80; }
     .room-card .room-status-text.occupied { color: #f87171; }
     .room-card .room-status-text.departed { color: #60a5fa; }
+    .room-card .room-status-text.maintenance { color: #facc15; }
     .room-card .room-status-text.pending { color: #94a3b8; }
     .room-card .room-cleaner { font-size: 10.5px; color: #4ade80; font-weight: 700; margin-top: 4px; }
     .room-card .room-status-worker { font-size: 10.5px; color: #94a3b8; font-weight: 700; margin-top: 4px; }
+
+    /* أيقونة الملاحظة على البطاقة */
+    .room-card .note-badge {
+        position: absolute; top: 8px; left: 8px;
+        width: 22px; height: 22px; border-radius: 50%;
+        background: rgba(251,191,36,0.2); border: 1px solid rgba(251,191,36,0.5);
+        color: #fbbf24; font-size: 10px;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 2px 6px rgba(251,191,36,0.3);
+    }
 
     .room-card.clean { background: linear-gradient(145deg, #0f2a1a, #0a1a10); border-color: rgba(34,197,94,0.5); box-shadow: 0 2px 14px rgba(34,197,94,0.25); }
     .room-card.clean .room-number { color: #4ade80; }
@@ -130,32 +141,38 @@
     .room-card.departed-room { background: linear-gradient(145deg, #101a2a, #0a0d18); border-color: rgba(59,130,246,0.4); }
     .room-card.departed-room .room-number { color: #60a5fa; }
     .room-card.departed-room:hover { border-color: #60a5fa; box-shadow: 0 6px 20px rgba(59,130,246,0.15); }
+    .room-card.maintenance-room { background: linear-gradient(145deg, #2a2410, #1a1508); border-color: rgba(250,204,21,0.5); }
+    .room-card.maintenance-room .room-number { color: #facc15; }
+    .room-card.maintenance-room:hover { border-color: #facc15; box-shadow: 0 6px 20px rgba(250,204,21,0.2); }
 
     .f0-table-wrap { background: linear-gradient(145deg, #141928, #0a0d18); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); padding: 12px; margin-bottom: 14px; overflow-x: auto; }
     .f0-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .f0-table th, .f0-table td { padding: 10px 8px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
-    .f0-table th { color: #94a3b8; font-weight: 800; font-size: 12px; background: rgba(255,255,255,0.02); }
+    .f0-table th, .f0-table td { padding: 10px 6px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
+    .f0-table th { color: #94a3b8; font-weight: 800; font-size: 11.5px; background: rgba(255,255,255,0.02); }
     .f0-table th.clean { color: #4ade80; }
     .f0-table th.occupied { color: #f87171; }
     .f0-table th.departed { color: #60a5fa; }
+    .f0-table th.maintenance { color: #facc15; }
     .f0-table th.pending { color: #94a3b8; }
     .f0-table td.f0-floor { font-weight: 800; color: #fbbf24; font-size: 14px; }
     .f0-table td.f0-clean { color: #4ade80; font-weight: 800; }
     .f0-table td.f0-occupied { color: #f87171; font-weight: 800; }
     .f0-table td.f0-departed { color: #60a5fa; font-weight: 800; }
+    .f0-table td.f0-maintenance { color: #facc15; font-weight: 800; }
     .f0-table td.f0-pending { color: #94a3b8; font-weight: 800; }
     .f0-table tr:last-child td { border-bottom: none; }
 
     .grand-total { background: linear-gradient(145deg, #1a1428, #0a0d18); border-radius: 10px; border: 1px solid rgba(167,139,250,0.4); padding: 16px; margin-bottom: 14px; }
     .grand-total .gt-title { font-size: 14px; font-weight: 800; color: #a78bfa; margin-bottom: 10px; text-align: center; }
-    .grand-total .gt-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .grand-total .gt-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
     .grand-total .gt-item { text-align: center; }
-    .grand-total .gt-item .gt-num { font-size: 22px; font-weight: 800; line-height: 1.1; }
-    .grand-total .gt-item .gt-lbl { font-size: 10px; font-weight: 700; color: #94a3b8; margin-top: 2px; }
+    .grand-total .gt-item .gt-num { font-size: 20px; font-weight: 800; line-height: 1.1; }
+    .grand-total .gt-item .gt-lbl { font-size: 9.5px; font-weight: 700; color: #94a3b8; margin-top: 2px; }
     .grand-total .gt-item.total .gt-num { color: #fbbf24; }
     .grand-total .gt-item.clean .gt-num { color: #4ade80; }
     .grand-total .gt-item.occupied .gt-num { color: #f87171; }
     .grand-total .gt-item.departed .gt-num { color: #60a5fa; }
+    .grand-total .gt-item.maintenance .gt-num { color: #facc15; }
     .grand-total .gt-item.pending .gt-num { color: #94a3b8; }
 
     .room-modal { position: fixed; inset: 0; z-index: 100; background: #060810; display: none; flex-direction: column; overflow: hidden; }
@@ -186,7 +203,6 @@
     .step-btn:hover { border-color: #64748b; color: #e2e8f0; }
     .step-btn.done-btn.active { background: #22c55e; border-color: #22c55e; color: #060810; }
     .step-btn.skip-btn.active { background: #fbbf24; border-color: #fbbf24; color: #060810; }
-    .step-btn:disabled { cursor: not-allowed; opacity: 0.6; }
 
     .room-notes-box { background: #0a0d18; border-radius: 8px; padding: 12px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.08); }
     .room-notes-box label { display: block; font-size: 12px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; }
@@ -210,6 +226,11 @@
     .occupied-msg i { font-size: 40px; color: #f87171; margin-bottom: 14px; display: block; }
     .occupied-msg .om-title { font-size: 16px; font-weight: 800; color: #f87171; margin-bottom: 6px; }
     .occupied-msg .om-sub { font-size: 13px; color: #94a3b8; font-weight: 600; line-height: 1.6; }
+
+    .maintenance-msg { text-align: center; padding: 40px 20px; background: rgba(250,204,21,0.06); border-radius: 8px; border: 1px dashed rgba(250,204,21,0.4); }
+    .maintenance-msg i { font-size: 40px; color: #facc15; margin-bottom: 14px; display: block; }
+    .maintenance-msg .mm-title { font-size: 16px; font-weight: 800; color: #facc15; margin-bottom: 6px; }
+    .maintenance-msg .mm-sub { font-size: 13px; color: #94a3b8; font-weight: 600; line-height: 1.6; }
 
     .clean-msg { text-align: center; padding: 40px 20px; background: rgba(34,197,94,0.06); border-radius: 8px; border: 1px dashed rgba(34,197,94,0.4); }
     .clean-msg i { font-size: 40px; color: #4ade80; margin-bottom: 14px; display: block; }
@@ -236,19 +257,21 @@
     .data-page-header .dp-title { font-size: 16px; font-weight: 800; color: #fbbf24; display: flex; align-items: center; gap: 8px; }
     .data-page-body { flex: 1; overflow: auto; padding: 12px; }
     table.data-table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.data-table th, table.data-table td { padding: 8px 10px; border: 1px solid #232a3d; text-align: center; white-space: nowrap; }
+    table.data-table th, table.data-table td { padding: 8px 8px; border: 1px solid #232a3d; text-align: center; white-space: nowrap; }
     table.data-table th { background: #141928; color: #fbbf24; font-weight: 800; position: sticky; top: 0; }
     table.data-table td { background: #0a0d18; color: #e2e8f0; }
     table.data-table td.st-clean { color: #4ade80; font-weight: 800; }
     table.data-table td.st-occupied { color: #f87171; font-weight: 800; }
     table.data-table td.st-departed { color: #60a5fa; font-weight: 800; }
+    table.data-table td.st-maintenance { color: #facc15; font-weight: 800; }
     table.data-table td.st-pending { color: #94a3b8; font-weight: 800; }
+    table.data-table td.note-cell { color: #fbbf24; font-size: 11px; max-width: 180px; white-space: normal; text-align: right; }
     .data-empty { text-align: center; padding: 40px 20px; color: #64748b; font-weight: 700; }
     .data-actions { display: flex; gap: 6px; padding: 10px 16px; border-top: 1px solid rgba(255,255,255,0.08); background: #0a0d18; }
 
     .assign-modal { position: fixed; inset: 0; z-index: 160; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .assign-modal.open { display: flex; }
-    .assign-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 360px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); }
+    .assign-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 380px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); }
     .assign-modal-card .am-title { font-size: 16px; font-weight: 800; color: #fbbf24; text-align: center; margin-bottom: 16px; }
     .assign-modal-card .am-options { display: flex; flex-direction: column; gap: 10px; }
     .assign-option { padding: 14px; border-radius: 8px; border: 1.5px solid #232a3d; background: #0a0d18; color: #e2e8f0; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
@@ -256,8 +279,14 @@
     .assign-option.occupied:hover:not(:disabled) { background: rgba(239,68,68,0.15); border-color: #f87171; }
     .assign-option.departed { border-color: rgba(59,130,246,0.4); color: #60a5fa; }
     .assign-option.departed:hover:not(:disabled) { background: rgba(59,130,246,0.15); border-color: #60a5fa; }
+    .assign-option.maintenance { border-color: rgba(250,204,21,0.4); color: #facc15; }
+    .assign-option.maintenance:hover:not(:disabled) { background: rgba(250,204,21,0.15); border-color: #facc15; }
     .assign-option:disabled { opacity: 0.4; cursor: not-allowed; }
     .assign-option.active { box-shadow: 0 0 0 2px currentColor inset; }
+    .assign-modal-card .am-notes-label { font-size: 12px; color: #94a3b8; font-weight: 800; margin-top: 12px; margin-bottom: 6px; text-align: right; }
+    .assign-modal-card .am-notes-input { width: 100%; min-height: 60px; resize: vertical; background: #060810; border: 1.5px solid #232a3d; border-radius: 6px; color: #e2e8f0; font-family: inherit; font-size: 12.5px; padding: 8px; line-height: 1.6; }
+    .assign-modal-card .am-notes-input:focus { outline: none; border-color: #fbbf24; }
+    .assign-modal-card .am-notes-counter { font-size: 10px; color: #64748b; font-weight: 700; text-align: left; margin-top: 3px; }
     .assign-modal-card .am-cancel { margin-top: 12px; width: 100%; padding: 10px; background: transparent; border: 1.5px solid #232a3d; color: #94a3b8; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
     .assign-modal-card .am-cancel:hover { border-color: #ef4444; color: #ef4444; }
     .assign-modal-card .am-note { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 10px; font-weight: 700; }
@@ -278,7 +307,6 @@
     .code-modal-card .cm-btn.cancel { background: #141928; border-color: #232a3d; color: #94a3b8; }
     .code-modal-card .cm-btn.cancel:hover { border-color: #ef4444; color: #ef4444; }
 
-    /* نافذة تغيير اسم المستخدم */
     .rename-modal { position: fixed; inset: 0; z-index: 176; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .rename-modal.open { display: flex; }
     .rename-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 360px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); text-align: center; }
@@ -345,11 +373,13 @@
         .app-header .brand svg { width: 75px; }
         .app-header .brand .brand-text { font-size: 15px; }
         .header-btn { padding: 7px 11px; font-size: 12px; }
-        .status-summary .ss-item .ss-count { font-size: 17px; }
-        .status-summary .ss-item .ss-label { font-size: 9.5px; }
+        .status-summary { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+        .status-summary .ss-item { padding: 8px 2px; }
+        .status-summary .ss-item .ss-count { font-size: 15px; }
+        .status-summary .ss-item .ss-label { font-size: 8px; }
         .grand-total .gt-grid { grid-template-columns: repeat(3, 1fr); }
-        .f0-table { font-size: 12px; }
-        .f0-table th, .f0-table td { padding: 8px 6px; }
+        .f0-table { font-size: 11px; }
+        .f0-table th, .f0-table td { padding: 7px 4px; }
     }
 </style>
 </head>
@@ -395,7 +425,7 @@
             <rect x="877" y="30" width="38" height="490" fill="#454B7E" />
             <path d="M 20 370 C 140 290, 320 245, 500 240 C 680 235, 860 290, 980 370 L 955 395 C 840 320, 680 270, 500 265 C 320 260, 160 320, 45 395 Z" fill="#454B7E" />
         </svg>
-        <div class="brand-text">نظام نظافة الغرف</div>
+        <div class="brand-text">الغرف</div>
     </div>
     <div class="header-actions">
         <span id="liveIndicator" title="حالة الاتصال اللحظي"><span class="live-dot off"></span></span>
@@ -433,7 +463,7 @@
 
 <div class="data-page" id="dataPage">
     <div class="data-page-header">
-        <div class="dp-title"><i class="fas fa-table"></i> جدول حالات الغرف — آخر 7 أيام</div>
+        <div class="dp-title"><i class="fas fa-table"></i> سجل تغييرات حالات الغرف — آخر 7 أيام</div>
         <button class="rm-close" onclick="closeDataPage()"><i class="fas fa-xmark"></i></button>
     </div>
     <div class="data-page-body" id="dataPageBody"></div>
@@ -452,7 +482,13 @@
             <button class="assign-option departed" id="optDeparted" onclick="applyRoomStatus('departed')">
                 <i class="fas fa-person-walking-arrow-right"></i> مغادرة
             </button>
+            <button class="assign-option maintenance" id="optMaintenance" onclick="applyRoomStatus('maintenance')">
+                <i class="fas fa-screwdriver-wrench"></i> صيانة
+            </button>
         </div>
+        <div class="am-notes-label"><i class="fas fa-pen"></i> ملاحظات (اختياري)</div>
+        <textarea class="am-notes-input" id="assignNotes" maxlength="125" placeholder="اكتب أي ملاحظات بخصوص هذه الغرفة..."></textarea>
+        <div class="am-notes-counter" id="assignNotesCounter">0 / 125</div>
         <div class="am-note" id="assignModalNote"></div>
         <button class="am-cancel" onclick="closeAssignModal()">إلغاء</button>
     </div>
@@ -472,7 +508,6 @@
     </div>
 </div>
 
-<!-- نافذة تغيير اسم المستخدم -->
 <div class="rename-modal" id="renameModal">
     <div class="rename-modal-card">
         <div class="rm-icon"><i class="fas fa-user-pen"></i></div>
@@ -527,6 +562,7 @@ const RECEPTION_CODE = '1199';
 const RENAME_PASSWORD = '1212';
 const USER_NAME_KEY = 'HMH_USER_NAME';
 const MIN_NAME_LENGTH = 4;
+const NOTES_MAX_LEN = 125;
 
 /* ================================================================
    خطوات التنظيف
@@ -604,13 +640,13 @@ function saveUserName(name) {
 async function fetchStatusForDate(date) {
     const { data, error } = await sb
         .from('room_status')
-        .select('room,status,worker')
+        .select('room,status,worker,notes')
         .eq('date', date);
     if (error) { console.error('status fetch', error); return {}; }
 
     const map = {};
     (data || []).forEach(r => {
-        map[r.room] = { status: r.status, worker: r.worker || null };
+        map[r.room] = { status: r.status, worker: r.worker || null, notes: r.notes || null };
     });
     allStatus[date] = { __map__: map };
     return map;
@@ -643,28 +679,41 @@ async function fetchDetailsForRoom(date, room) {
     return detailsCache[date][room];
 }
 
-async function fetchLast7DaysStatus() {
+async function fetchLast7DaysHistory() {
     const start = dateOffsetStr(-6);
     const { data, error } = await sb
-        .from('room_status')
-        .select('date,room,status,worker')
+        .from('room_status_history')
+        .select('date,room,status,worker,notes,changed_at')
         .gte('date', start)
         .lte('date', currentDate)
-        .order('date', { ascending: false })
-        .order('room', { ascending: true });
-    if (error) { console.error('last7 fetch', error); return []; }
+        .order('changed_at', { ascending: false });
+    if (error) { console.error('history fetch', error); return []; }
     return data || [];
 }
 
 /* ================================================================
    Supabase — كتابة
    ================================================================ */
-async function sbSetRoomStatus(room, status, date) {
+async function sbSetRoomStatus(room, status, date, notes) {
     const d = date || currentDate;
-    const { error } = await sb.from('room_status').upsert({
-        date: d, room, status, worker: currentUser, updated_at: new Date().toISOString()
-    }, { onConflict: 'date,room' });
+    const payload = {
+        date: d, room, status, worker: currentUser,
+        updated_at: new Date().toISOString()
+    };
+    if (notes !== undefined) payload.notes = notes;
+    const { error } = await sb.from('room_status').upsert(payload, { onConflict: 'date,room' });
     if (error) { console.error(error); throw error; }
+}
+
+async function sbAddHistory(room, status, notes, date) {
+    const d = date || currentDate;
+    const { error } = await sb.from('room_status_history').insert({
+        date: d, room, status,
+        worker: currentUser,
+        notes: notes || null,
+        changed_at: new Date().toISOString()
+    });
+    if (error) { console.error('history insert', error); throw error; }
 }
 
 async function sbSaveCleaningDetails(room, steps, note, date) {
@@ -695,8 +744,15 @@ function getRoomStatusWorker(room, date) {
     const o = getRoomStatusObj(room, date);
     return o ? o.worker : null;
 }
+function getRoomNotes(room, date) {
+    const o = getRoomStatusObj(room, date);
+    return (o && o.notes) ? o.notes : null;
+}
 function isRoomClean(room, date) {
     return getRoomStatus(room, date) === 'clean';
+}
+function isRoomMaintenance(room, date) {
+    return getRoomStatus(room, date) === 'maintenance';
 }
 function getRoomCleaner(room, date) {
     if (!isRoomClean(room, date)) return null;
@@ -705,7 +761,7 @@ function getRoomCleaner(room, date) {
 }
 
 /* ================================================================
-   Realtime — إعادة جلب خفيفة لحالات الغرف فقط
+   Realtime
    ================================================================ */
 function setLiveIndicator(connected) {
     const el = document.getElementById('liveIndicator');
@@ -730,6 +786,10 @@ function startRealtime() {
         .on('postgres_changes',
             { event: '*', schema: 'public', table: 'room_cleaning_details', filter: `date=eq.${currentDate}` },
             (payload) => handleDetailsChange(payload)
+        )
+        .on('postgres_changes',
+            { event: '*', schema: 'public', table: 'room_status_history', filter: `date=eq.${currentDate}` },
+            (payload) => handleHistoryChange(payload)
         )
         .subscribe((status) => {
             console.log('Realtime status:', status);
@@ -756,6 +816,13 @@ function handleDetailsChange(payload) {
     }
     if (room && currentRoom === room && document.getElementById('roomModal').classList.contains('open')) {
         reloadRoomModalBody(room);
+    }
+}
+
+function handleHistoryChange(payload) {
+    if (document.getElementById('dataPage').classList.contains('open')) {
+        clearTimeout(realtimeDebounce);
+        realtimeDebounce = setTimeout(() => { renderDataPage(); }, 400);
     }
 }
 
@@ -840,24 +907,11 @@ function confirmNo() {
 /* ================================================================
    نافذة الخيارات
    ================================================================ */
-function openOptionsModal() {
-    document.getElementById('optionsModal').classList.add('open');
-}
-function closeOptionsModal() {
-    document.getElementById('optionsModal').classList.remove('open');
-}
-function optionsAssign() {
-    closeOptionsModal();
-    openCodeModal();
-}
-function optionsTable() {
-    closeOptionsModal();
-    openDataPage();
-}
-function optionsRename() {
-    closeOptionsModal();
-    openRenameModal();
-}
+function openOptionsModal() { document.getElementById('optionsModal').classList.add('open'); }
+function closeOptionsModal() { document.getElementById('optionsModal').classList.remove('open'); }
+function optionsAssign() { closeOptionsModal(); openCodeModal(); }
+function optionsTable() { closeOptionsModal(); openDataPage(); }
+function optionsRename() { closeOptionsModal(); openRenameModal(); }
 
 /* ================================================================
    نافذة إدخال كود الاستقبال
@@ -868,9 +922,7 @@ function openCodeModal() {
     document.getElementById('codeModal').classList.add('open');
     setTimeout(() => document.getElementById('codeInput').focus(), 50);
 }
-function closeCodeModal() {
-    document.getElementById('codeModal').classList.remove('open');
-}
+function closeCodeModal() { document.getElementById('codeModal').classList.remove('open'); }
 function submitCode() {
     const val = document.getElementById('codeInput').value.trim();
     if (val === RECEPTION_CODE) {
@@ -897,9 +949,7 @@ function openRenameModal() {
     document.getElementById('renameModal').classList.add('open');
     setTimeout(() => document.getElementById('renamePassword').focus(), 50);
 }
-function closeRenameModal() {
-    document.getElementById('renameModal').classList.remove('open');
-}
+function closeRenameModal() { document.getElementById('renameModal').classList.remove('open'); }
 function submitRename() {
     const pass = document.getElementById('renamePassword').value.trim();
     const newName = document.getElementById('renameName').value.trim();
@@ -911,10 +961,7 @@ function submitRename() {
         document.getElementById('renamePassword').focus();
         return;
     }
-    if (!newName) {
-        errEl.textContent = 'برجاء إدخال الاسم الجديد';
-        return;
-    }
+    if (!newName) { errEl.textContent = 'برجاء إدخال الاسم الجديد'; return; }
     if (newName.length < MIN_NAME_LENGTH) {
         errEl.textContent = `الاسم يجب أن يكون ${MIN_NAME_LENGTH} أحرف على الأقل`;
         return;
@@ -942,24 +989,45 @@ function openAssignModal(room) {
     const clean = isRoomClean(room);
     const optOcc = document.getElementById('optOccupied');
     const optDep = document.getElementById('optDeparted');
+    const optMain = document.getElementById('optMaintenance');
     const note = document.getElementById('assignModalNote');
 
     optOcc.classList.toggle('active', status === 'occupied');
     optDep.classList.toggle('active', status === 'departed');
+    optMain.classList.toggle('active', status === 'maintenance');
 
+    // منع تعيين نفس الحالة (إذا لم تكن نظيفة)
     if (!clean) {
         optOcc.disabled = (status === 'occupied');
         optDep.disabled = (status === 'departed');
+        optMain.disabled = (status === 'maintenance');
         if (status === 'occupied') note.textContent = 'الغرفة مسكونة بالفعل';
         else if (status === 'departed') note.textContent = 'الغرفة مغادرة بالفعل';
+        else if (status === 'maintenance') note.textContent = 'الغرفة في الصيانة بالفعل';
         else note.textContent = '';
     } else {
         optOcc.disabled = false;
         optDep.disabled = false;
+        optMain.disabled = false;
         note.textContent = 'الغرفة نظيفة — يمكن تعيين حالتها';
     }
 
+    // تحميل الملاحظات الحالية (إن وجدت)
+    const existingNotes = getRoomNotes(room);
+    const notesEl = document.getElementById('assignNotes');
+    notesEl.value = existingNotes || '';
+    updateNotesCounter();
+
     document.getElementById('assignModal').classList.add('open');
+    setTimeout(() => notesEl.focus(), 50);
+}
+
+function updateNotesCounter() {
+    const el = document.getElementById('assignNotes');
+    const counter = document.getElementById('assignNotesCounter');
+    const len = el.value.length;
+    counter.textContent = `${len} / ${NOTES_MAX_LEN}`;
+    counter.style.color = len >= NOTES_MAX_LEN ? '#f87171' : '#64748b';
 }
 
 function closeAssignModal() {
@@ -970,13 +1038,22 @@ function closeAssignModal() {
 async function applyRoomStatus(status) {
     if (!assigningRoom) return;
     const room = assigningRoom;
+    const notesEl = document.getElementById('assignNotes');
+    const notes = notesEl.value.trim().slice(0, NOTES_MAX_LEN);
+
     closeAssignModal();
     showLoading('جاري الحفظ...');
     try {
-        await sbSetRoomStatus(room, status);
+        // 1. تحديث الحالة الحالية
+        await sbSetRoomStatus(room, status, currentDate, notes || null);
+        // 2. إضافة سجل في التاريخ
+        await sbAddHistory(room, status, notes || null, currentDate);
+
+        // 3. تحديث الحالة المحلية
         if (!allStatus[currentDate]) allStatus[currentDate] = { __map__: {} };
         if (!allStatus[currentDate].__map__) allStatus[currentDate].__map__ = {};
-        allStatus[currentDate].__map__[room] = { status, worker: currentUser };
+        allStatus[currentDate].__map__[room] = { status, worker: currentUser, notes: notes || null };
+
         renderFloorPage(currentFloor);
         showToast('تم تعيين حالة الغرفة', 'success');
     } catch (e) {
@@ -1035,41 +1112,48 @@ function renderFloorPage(floor) {
         document.getElementById('greetName').textContent = `الدور ${floor} — ${currentUser || ''}`;
     }
 
-    let cleanCount = 0, occupiedCount = 0, departedCount = 0, pendingCount = 0;
+    let cleanCount = 0, occupiedCount = 0, departedCount = 0, maintenanceCount = 0, pendingCount = 0;
     rooms.forEach(room => {
         const status = getRoomStatus(room);
         if (status === 'clean') cleanCount++;
         else if (status === 'occupied') occupiedCount++;
         else if (status === 'departed') departedCount++;
+        else if (status === 'maintenance') maintenanceCount++;
         else pendingCount++;
     });
     statusSummary.innerHTML = `
         <div class="ss-item clean"><div class="ss-count">${cleanCount}</div><div class="ss-label">نظيفة</div></div>
         <div class="ss-item occupied"><div class="ss-count">${occupiedCount}</div><div class="ss-label">مسكونة</div></div>
         <div class="ss-item departed"><div class="ss-count">${departedCount}</div><div class="ss-label">مغادرة</div></div>
+        <div class="ss-item maintenance"><div class="ss-count">${maintenanceCount}</div><div class="ss-label">صيانة</div></div>
         <div class="ss-item pending"><div class="ss-count">${pendingCount}</div><div class="ss-label">غير معينة</div></div>
     `;
 
     roomsGrid.innerHTML = rooms.map(room => {
         const status = getRoomStatus(room);
         const statusWorker = getRoomStatusWorker(room);
+        const notes = getRoomNotes(room);
 
         let cardClass = '', statusText = 'غير معينة', statusClass = 'pending';
         if (status === 'clean') { cardClass = 'clean'; statusText = 'نظيفة'; statusClass = 'clean'; }
         else if (status === 'occupied') { cardClass = 'occupied-room'; statusText = 'مسكونة'; statusClass = 'occupied'; }
         else if (status === 'departed') { cardClass = 'departed-room'; statusText = 'مغادرة'; statusClass = 'departed'; }
+        else if (status === 'maintenance') { cardClass = 'maintenance-room'; statusText = 'صيانة'; statusClass = 'maintenance'; }
 
         const onclick = assignMode ? `openAssignModal('${room}')` : `confirmCleanRoom('${room}')`;
 
         let workerHtml = '';
         if (status === 'clean' && statusWorker) {
             workerHtml = `<div class="room-cleaner"><i class="fas fa-user-check"></i> ${escapeHtml(statusWorker)}</div>`;
-        } else if ((status === 'occupied' || status === 'departed') && statusWorker) {
+        } else if (status && status !== 'clean' && statusWorker) {
             workerHtml = `<div class="room-status-worker"><i class="fas fa-user-pen"></i> ${escapeHtml(statusWorker)}</div>`;
         }
 
+        const noteBadgeHtml = notes ? `<div class="note-badge" title="${escapeHtml(notes)}"><i class="fas fa-comment"></i></div>` : '';
+
         return `
             <div class="room-card ${cardClass}" onclick="${onclick}">
+                ${noteBadgeHtml}
                 <div class="room-number">${room}</div>
                 <div class="room-status-text ${statusClass}">${statusText}</div>
                 ${workerHtml}
@@ -1079,35 +1163,39 @@ function renderFloorPage(floor) {
 }
 
 function renderFloorZero() {
-    const grand = { total: 0, clean: 0, occupied: 0, departed: 0, pending: 0 };
+    const grand = { total: 0, clean: 0, occupied: 0, departed: 0, maintenance: 0, pending: 0 };
     let rowsHtml = '';
     FLOORS.forEach(floor => {
         const rooms = getRoomsForFloor(floor);
-        let c = 0, o = 0, d = 0, p = 0;
+        let c = 0, o = 0, d = 0, m = 0, p = 0;
         rooms.forEach(room => {
             const status = getRoomStatus(room);
             if (status === 'clean') c++;
             else if (status === 'occupied') o++;
             else if (status === 'departed') d++;
+            else if (status === 'maintenance') m++;
             else p++;
         });
-        grand.total += rooms.length; grand.clean += c; grand.occupied += o; grand.departed += d; grand.pending += p;
+        grand.total += rooms.length;
+        grand.clean += c; grand.occupied += o; grand.departed += d; grand.maintenance += m; grand.pending += p;
         rowsHtml += `
             <tr>
                 <td class="f0-floor">دور ${floor}</td>
                 <td class="f0-clean">${c}</td>
                 <td class="f0-occupied">${o}</td>
                 <td class="f0-departed">${d}</td>
+                <td class="f0-maintenance">${m}</td>
                 <td class="f0-pending">${p}</td>
             </tr>`;
     });
     document.getElementById('grandTotal').innerHTML = `
         <div class="gt-title">📊 الإجمالي العام لكل الأدوار</div>
         <div class="gt-grid">
-            <div class="gt-item total"><div class="gt-num">${grand.total}</div><div class="gt-lbl">إجمالي الغرف</div></div>
+            <div class="gt-item total"><div class="gt-num">${grand.total}</div><div class="gt-lbl">إجمالي</div></div>
             <div class="gt-item clean"><div class="gt-num">${grand.clean}</div><div class="gt-lbl">نظيفة</div></div>
             <div class="gt-item occupied"><div class="gt-num">${grand.occupied}</div><div class="gt-lbl">مسكونة</div></div>
             <div class="gt-item departed"><div class="gt-num">${grand.departed}</div><div class="gt-lbl">مغادرة</div></div>
+            <div class="gt-item maintenance"><div class="gt-num">${grand.maintenance}</div><div class="gt-lbl">صيانة</div></div>
             <div class="gt-item pending"><div class="gt-num">${grand.pending}</div><div class="gt-lbl">غير معينة</div></div>
         </div>`;
     document.getElementById('floorZeroStats').innerHTML = `
@@ -1118,6 +1206,7 @@ function renderFloorZero() {
                     <th class="clean">نظيفة</th>
                     <th class="occupied">مسكونة</th>
                     <th class="departed">مغادرة</th>
+                    <th class="maintenance">صيانة</th>
                     <th class="pending">غير معينة</th>
                 </tr>
             </thead>
@@ -1130,8 +1219,10 @@ function renderFloorZero() {
    ================================================================ */
 function confirmCleanRoom(room) {
     const status = getRoomStatus(room);
-    if (status === 'occupied') { openRoomModal(room); return; }
-    if (status === 'clean') { openRoomModal(room); return; }
+    if (status === 'occupied' || status === 'maintenance' || status === 'clean') {
+        openRoomModal(room);
+        return;
+    }
     showConfirm(`هل تريد تنظيف الغرفة ${room}؟`, 'تنظيف', () => openRoomModal(room));
 }
 
@@ -1142,17 +1233,35 @@ function openRoomModal(room) {
     const status = getRoomStatus(room);
     currentRoom = room;
     document.getElementById('modalRoomTitle').textContent = `الغرفة ${room}`;
+
     if (status === 'occupied') {
+        const notes = getRoomNotes(room);
         document.getElementById('roomModalBody').innerHTML = `
             <div class="occupied-msg">
                 <i class="fas fa-user-lock"></i>
                 <div class="om-title">الغرفة مسكونة</div>
                 <div class="om-sub">لا يمكن تنظيف هذه الغرفة لأنها مسكونة حالياً.<br>يرجى تعيين حالتها إلى "مغادرة" أولاً من زر "تعيين الغرف".</div>
-            </div>`;
+            </div>
+            ${notes ? `<div class="room-notes-box" style="margin-top:14px;"><label><i class="fas fa-pen"></i> ملاحظة مسجلة</label><textarea readonly style="opacity:0.8;">${escapeHtml(notes)}</textarea></div>` : ''}`;
         document.getElementById('roomModal').classList.add('open');
         document.body.style.overflow = 'hidden';
         return;
     }
+
+    if (status === 'maintenance') {
+        const notes = getRoomNotes(room);
+        document.getElementById('roomModalBody').innerHTML = `
+            <div class="maintenance-msg">
+                <i class="fas fa-screwdriver-wrench"></i>
+                <div class="mm-title">الغرفة في الصيانة</div>
+                <div class="mm-sub">لا يمكن تنظيف هذه الغرفة لأنها في وضع الصيانة.<br>يرجى تعيين حالتها إلى "مغادرة" أو "مسكونة" أولاً من زر "تعيين الغرف".</div>
+            </div>
+            ${notes ? `<div class="room-notes-box" style="margin-top:14px;"><label><i class="fas fa-pen"></i> ملاحظة مسجلة</label><textarea readonly style="opacity:0.8;">${escapeHtml(notes)}</textarea></div>` : ''}`;
+        document.getElementById('roomModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        return;
+    }
+
     renderRoomModalBody(room);
     document.getElementById('roomModal').classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -1161,13 +1270,8 @@ function openRoomModal(room) {
 async function reloadRoomModalBody(room) {
     if (!room) return;
     const st = getRoomStatus(room);
-    if (st === 'occupied') {
-        document.getElementById('roomModalBody').innerHTML = `
-            <div class="occupied-msg">
-                <i class="fas fa-user-lock"></i>
-                <div class="om-title">الغرفة مسكونة</div>
-                <div class="om-sub">لا يمكن تنظيف هذه الغرفة لأنها مسكونة حالياً.</div>
-            </div>`;
+    if (st === 'occupied' || st === 'maintenance') {
+        openRoomModal(room);
         return;
     }
     if (st === 'clean') {
@@ -1182,13 +1286,8 @@ function renderRoomModalBody(room) {
     const body = document.getElementById('roomModalBody');
     const status = getRoomStatus(room);
 
-    if (status === 'occupied') {
-        body.innerHTML = `
-            <div class="occupied-msg">
-                <i class="fas fa-user-lock"></i>
-                <div class="om-title">الغرفة مسكونة</div>
-                <div class="om-sub">لا يمكن تنظيف هذه الغرفة لأنها مسكونة حالياً.<br>يرجى تعيين حالتها إلى "مغادرة" أولاً من زر "تعيين الغرف".</div>
-            </div>`;
+    if (status === 'occupied' || status === 'maintenance') {
+        openRoomModal(room);
         return;
     }
 
@@ -1339,11 +1438,12 @@ async function handleApprove(room) {
     showLoading('جاري اعتماد التنظيف...');
     try {
         await sbSaveCleaningDetails(room, draft.steps, draft.note || '');
-        await sbSetRoomStatus(room, 'clean');
+        await sbSetRoomStatus(room, 'clean', currentDate, null);
+        await sbAddHistory(room, 'clean', null, currentDate);
 
         if (!allStatus[currentDate]) allStatus[currentDate] = { __map__: {} };
         if (!allStatus[currentDate].__map__) allStatus[currentDate].__map__ = {};
-        allStatus[currentDate].__map__[room] = { status: 'clean', worker: currentUser };
+        allStatus[currentDate].__map__[room] = { status: 'clean', worker: currentUser, notes: null };
 
         if (!detailsCache[currentDate]) detailsCache[currentDate] = {};
         detailsCache[currentDate][room] = {
@@ -1390,7 +1490,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ================================================================
-   صفحة الجدول — حالات الغرف لآخر 7 أيام
+   صفحة الجدول — سجل تغييرات حالات الغرف لآخر 7 أيام
    ================================================================ */
 function openDataPage() {
     renderDataPage();
@@ -1406,7 +1506,7 @@ async function renderDataPage() {
     const body = document.getElementById('dataPageBody');
     body.innerHTML = `<div class="data-empty"><i class="fas fa-spinner fa-spin" style="font-size:28px;display:block;margin-bottom:10px;"></i>جاري التحميل...</div>`;
 
-    const data = await fetchLast7DaysStatus();
+    const data = await fetchLast7DaysHistory();
     tableCache = data;
 
     if (!data || data.length === 0) {
@@ -1415,7 +1515,7 @@ async function renderDataPage() {
     }
 
     data.sort((a, b) => {
-        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        if (a.changed_at !== b.changed_at) return a.changed_at < b.changed_at ? 1 : -1;
         return String(a.room).localeCompare(String(b.room), 'ar', { numeric: true });
     });
 
@@ -1423,50 +1523,65 @@ async function renderDataPage() {
         if (s === 'clean') return 'نظيفة';
         if (s === 'occupied') return 'مسكونة';
         if (s === 'departed') return 'مغادرة';
+        if (s === 'maintenance') return 'صيانة';
         return 'غير معينة';
     };
     const statusClass = (s) => {
         if (s === 'clean') return 'st-clean';
         if (s === 'occupied') return 'st-occupied';
         if (s === 'departed') return 'st-departed';
+        if (s === 'maintenance') return 'st-maintenance';
         return 'st-pending';
     };
 
     body.innerHTML = `
         <table class="data-table">
             <thead><tr>
-                <th>التاريخ</th><th>الغرفة</th><th>الحالة</th><th>بواسطة</th>
+                <th>التاريخ</th><th>الوقت</th><th>الغرفة</th><th>الحالة</th><th>بواسطة</th><th>ملاحظة</th>
             </tr></thead>
             <tbody>
                 ${data.map(r => `
                     <tr>
                         <td>${escapeHtml(r.date)}</td>
+                        <td>${escapeHtml(formatTime(r.changed_at))}</td>
                         <td>${escapeHtml(r.room)}</td>
                         <td class="${statusClass(r.status)}">${statusLabel(r.status)}</td>
                         <td>${escapeHtml(r.worker || '')}</td>
+                        <td class="note-cell">${r.notes ? escapeHtml(r.notes) : '-'}</td>
                     </tr>`).join('')}
             </tbody>
         </table>`;
 }
 
+function formatTime(iso) {
+    try {
+        const d = new Date(iso);
+        return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
+    } catch (e) { return ''; }
+}
+
 async function exportCSV() {
     showLoading('جاري التصدير...');
     try {
-        const data = tableCache || await fetchLast7DaysStatus();
+        const data = tableCache || await fetchLast7DaysHistory();
         if (!data || data.length === 0) { showToast('لا توجد بيانات', 'error'); hideLoading(); return; }
         const statusLabel = (s) => {
             if (s === 'clean') return 'نظيفة';
             if (s === 'occupied') return 'مسكونة';
             if (s === 'departed') return 'مغادرة';
+            if (s === 'maintenance') return 'صيانة';
             return 'غير معينة';
         };
-        const rows = [['التاريخ','الغرفة','الحالة','بواسطة']];
-        data.forEach(r => rows.push([r.date, r.room, statusLabel(r.status), r.worker || '']));
+        const rows = [['التاريخ','الوقت','الغرفة','الحالة','بواسطة','ملاحظة']];
+        data.forEach(r => rows.push([
+            r.date, formatTime(r.changed_at), r.room,
+            statusLabel(r.status), r.worker || '', r.notes || '-'
+        ]));
         const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
         const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `HMH_STATUS_${todayStr()}.csv`;
+        a.download = `HMH_HISTORY_${todayStr()}.csv`;
         a.click();
         showToast('تم التصدير', 'success');
     } catch (e) {
@@ -1504,18 +1619,24 @@ async function startApp() {
 window.addEventListener('DOMContentLoaded', async () => {
     const saved = getSavedUserName();
     if (saved) {
-        /* يتجاوز شاشة الدخول مباشرة */
         currentUser = saved;
         document.getElementById('loginScreen').classList.add('hidden');
         await startApp();
         return;
     }
-    /* أول مرة — عرض شاشة الدخول */
     const inp = document.getElementById('userNameInput');
     if (inp) {
         inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitLogin(); });
         inp.focus();
     }
+});
+
+/* ================================================================
+   ربط عدّاد الملاحظات
+   ================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+    const notesEl = document.getElementById('assignNotes');
+    if (notesEl) notesEl.addEventListener('input', updateNotesCounter);
 });
 </script>
 </body>
