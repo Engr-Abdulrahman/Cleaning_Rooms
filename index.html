@@ -131,7 +131,6 @@
     .room-card.departed-room .room-number { color: #60a5fa; }
     .room-card.departed-room:hover { border-color: #60a5fa; box-shadow: 0 6px 20px rgba(59,130,246,0.15); }
 
-    /* جدول F0 الجديد */
     .f0-table-wrap { background: linear-gradient(145deg, #141928, #0a0d18); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); padding: 12px; margin-bottom: 14px; overflow-x: auto; }
     .f0-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .f0-table th, .f0-table td { padding: 10px 8px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
@@ -217,6 +216,8 @@
     .clean-msg .cm-title { font-size: 16px; font-weight: 800; color: #4ade80; margin-bottom: 6px; }
     .clean-msg .cm-sub { font-size: 13px; color: #94a3b8; font-weight: 600; line-height: 1.6; }
 
+    .loading-msg { text-align: center; padding: 40px 20px; color: #94a3b8; font-weight: 700; }
+
     .login-screen { position: fixed; inset: 0; z-index: 200; background: radial-gradient(circle at center, #0f1424 0%, #060810 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
     .login-screen.hidden { display: none; }
     .login-logo svg { width: 220px; height: auto; margin-bottom: 20px; }
@@ -237,15 +238,12 @@
     table.data-table th, table.data-table td { padding: 8px 10px; border: 1px solid #232a3d; text-align: center; white-space: nowrap; }
     table.data-table th { background: #141928; color: #fbbf24; font-weight: 800; position: sticky; top: 0; }
     table.data-table td { background: #0a0d18; color: #e2e8f0; }
-    table.data-table td.done { color: #4ade80; font-weight: 800; }
-    table.data-table td.skip { color: #fbbf24; font-weight: 800; }
+    table.data-table td.st-clean { color: #4ade80; font-weight: 800; }
+    table.data-table td.st-occupied { color: #f87171; font-weight: 800; }
+    table.data-table td.st-departed { color: #60a5fa; font-weight: 800; }
+    table.data-table td.st-pending { color: #94a3b8; font-weight: 800; }
     .data-empty { text-align: center; padding: 40px 20px; color: #64748b; font-weight: 700; }
     .data-actions { display: flex; gap: 6px; padding: 10px 16px; border-top: 1px solid rgba(255,255,255,0.08); background: #0a0d18; }
-    .data-filter { display: flex; gap: 6px; align-items: center; padding: 8px 12px; }
-    .data-filter input[type="date"] { background: #141928; border: 1.5px solid #232a3d; border-radius: 6px; color: #e2e8f0; font-family: inherit; font-size: 12px; padding: 6px 8px; }
-    .data-filter input[type="date"]:focus { outline: none; border-color: #fbbf24; }
-    .data-filter button { background: #141928; border: 1.5px solid #232a3d; color: #94a3b8; border-radius: 6px; padding: 6px 10px; font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer; }
-    .data-filter button:hover { border-color: #fbbf24; color: #fbbf24; }
 
     .assign-modal { position: fixed; inset: 0; z-index: 160; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .assign-modal.open { display: flex; }
@@ -263,7 +261,6 @@
     .assign-modal-card .am-cancel:hover { border-color: #ef4444; color: #ef4444; }
     .assign-modal-card .am-note { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 10px; font-weight: 700; }
 
-    /* نافذة إدخال الكود */
     .code-modal { position: fixed; inset: 0; z-index: 175; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .code-modal.open { display: flex; }
     .code-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 340px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); text-align: center; }
@@ -414,18 +411,12 @@
 
 <div class="data-page" id="dataPage">
     <div class="data-page-header">
-        <div class="dp-title"><i class="fas fa-table"></i> جدول بيانات التنظيف</div>
+        <div class="dp-title"><i class="fas fa-table"></i> جدول حالات الغرف — آخر 7 أيام</div>
         <button class="rm-close" onclick="closeDataPage()"><i class="fas fa-xmark"></i></button>
-    </div>
-    <div class="data-filter">
-        <label style="font-size:12px;color:#94a3b8;font-weight:800;">فلترة بالتاريخ:</label>
-        <input type="date" id="filterDate" onchange="renderDataPage()">
-        <button onclick="document.getElementById('filterDate').value=''; renderDataPage();">إلغاء الفلتر</button>
     </div>
     <div class="data-page-body" id="dataPageBody"></div>
     <div class="data-actions">
         <button class="header-btn" style="flex:1;" onclick="exportCSV()"><i class="fas fa-file-csv"></i> تصدير CSV</button>
-        <button class="header-btn danger" style="flex:1;" onclick="clearAllData()"><i class="fas fa-trash"></i> مسح كل البيانات</button>
     </div>
 </div>
 
@@ -445,7 +436,6 @@
     </div>
 </div>
 
-<!-- نافذة إدخال كود الاستقبال -->
 <div class="code-modal" id="codeModal">
     <div class="code-modal-card">
         <div class="cm-icon"><i class="fas fa-lock"></i></div>
@@ -460,7 +450,6 @@
     </div>
 </div>
 
-<!-- نافذة تأكيد داخلية -->
 <div class="confirm-modal" id="confirmModal">
     <div class="confirm-modal-card">
         <div class="cm-icon" id="confirmIcon"><i class="fas fa-question-circle"></i></div>
@@ -472,7 +461,6 @@
     </div>
 </div>
 
-<!-- نافذة الخيارات -->
 <div class="options-modal" id="optionsModal">
     <div class="options-modal-card">
         <div class="om-title"><i class="fas fa-gear"></i> الخيارات</div>
@@ -534,8 +522,20 @@ let currentDate = todayStr();
 let assignMode = false;
 let assigningRoom = null;
 
-let allData = {};
-let drafts = {};
+/* ================================================================
+   الهيكلة الجديدة للبيانات
+   ================================================================
+   allStatus[date] = {
+       __map__: { room: { status, worker } }  // من جدول room_status (خفيف)
+   }
+   detailsCache[date][room] = { steps, note, worker, loaded: true }
+   // تفاصيل التنظيف تُجلب فقط عند الحاجة (فتح غرفة نظيفة)
+   ================================================================ */
+let allStatus = {};
+let detailsCache = {};
+
+/* الأيام السبعة الأخيرة للجدول */
+let tableCache = null;
 
 let realtimeChannel = null;
 let realtimeDebounce = null;
@@ -546,112 +546,127 @@ function todayStr() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-
-function loadDrafts() {
-    try {
-        const raw = localStorage.getItem(`HMH_DRAFTS_${currentDate}`);
-        drafts = raw ? JSON.parse(raw) : {};
-    } catch (e) { drafts = {}; }
-}
-function saveDrafts() {
-    localStorage.setItem(`HMH_DRAFTS_${currentDate}`, JSON.stringify(drafts));
+function dateOffsetStr(days) {
+    const d = new Date();
+    d.setDate(d.getDate() + days);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
 /* ================================================================
-   Supabase — قراءة
+   Supabase — قراءة (خفيفة)
    ================================================================ */
-async function fetchDayData(date) {
-    const { data: statusRows, error: err1 } = await sb
-        .from('room_status').select('*').eq('date', date);
-    if (err1) console.error('status fetch', err1);
 
-    const { data: logRows, error: err2 } = await sb
-        .from('room_logs').select('*').eq('date', date)
-        .not('step_key', 'is', null);
-    if (err2) console.error('logs fetch', err2);
+/* جلب حالات الغرف ليوم واحد فقط (جدول room_status — خفيف جداً) */
+async function fetchStatusForDate(date) {
+    const { data, error } = await sb
+        .from('room_status')
+        .select('room,status,worker')
+        .eq('date', date);
+    if (error) { console.error('status fetch', error); return {}; }
 
-    const day = { __status__: {}, __statusWorker__: {} };
-    (statusRows || []).forEach(r => {
-        day.__status__[r.room] = r.status;
-        day.__statusWorker__[r.room] = r.worker || null;
+    const map = {};
+    (data || []).forEach(r => {
+        map[r.room] = { status: r.status, worker: r.worker || null };
     });
-    (logRows || []).forEach(r => {
-        if (!day[r.room]) day[r.room] = { steps: {}, note: '', cleanedBy: null, approved: false, updatedAt: null };
-        day[r.room].steps[r.step_key] = r.action;
-        day[r.room].cleanedBy = r.worker;
-        if (r.note) day[r.room].note = r.note;
-        if (r.created_at) day[r.room].updatedAt = r.created_at;
-    });
+    allStatus[date] = { __map__: map };
+    return map;
+}
 
-    Object.keys(day).forEach(room => {
-        if (room === '__status__' || room === '__statusWorker__') return;
-        const st = day[room];
-        st.approved = st.steps && Object.keys(st.steps).length >= CLEAN_STEPS.length;
-    });
+/* جلب تفاصيل تنظيف غرفة واحدة فقط (عند الحاجة) */
+async function fetchDetailsForRoom(date, room) {
+    if (!detailsCache[date]) detailsCache[date] = {};
+    if (detailsCache[date][room] && detailsCache[date][room].loaded) {
+        return detailsCache[date][room];
+    }
+    const { data, error } = await sb
+        .from('room_cleaning_details')
+        .select('steps,note,worker,created_at')
+        .eq('date', date)
+        .eq('room', room)
+        .maybeSingle();
+    if (error) { console.error('details fetch', error); return null; }
 
-    allData[date] = day;
-    return day;
+    if (!data) {
+        detailsCache[date][room] = { steps: {}, note: '', worker: null, loaded: true };
+    } else {
+        detailsCache[date][room] = {
+            steps: data.steps || {},
+            note: data.note || '',
+            worker: data.worker || null,
+            created_at: data.created_at || null,
+            loaded: true
+        };
+    }
+    return detailsCache[date][room];
+}
+
+/* جلب حالات آخر 7 أيام (لصفحة الجدول) */
+async function fetchLast7DaysStatus() {
+    const start = dateOffsetStr(-6); // 7 أيام شاملة اليوم
+    const { data, error } = await sb
+        .from('room_status')
+        .select('date,room,status,worker')
+        .gte('date', start)
+        .lte('date', currentDate)
+        .order('date', { ascending: false })
+        .order('room', { ascending: true });
+    if (error) { console.error('last7 fetch', error); return []; }
+    return data || [];
 }
 
 /* ================================================================
    Supabase — كتابة
    ================================================================ */
+
+/* حفظ حالة غرفة (upsert) */
 async function sbSetRoomStatus(room, status, date) {
     const d = date || currentDate;
     const { error } = await sb.from('room_status').upsert({
-        date: d, room, status, worker: currentUser
+        date: d, room, status, worker: currentUser, updated_at: new Date().toISOString()
     }, { onConflict: 'date,room' });
     if (error) { console.error(error); throw error; }
 }
 
-async function sbApproveRoom(room, date, draftSteps, note) {
+/* حفظ تفاصيل التنظيف (upsert) */
+async function sbSaveCleaningDetails(room, steps, note, date) {
     const d = date || currentDate;
-    const { error: delError } = await sb
-        .from('room_logs').delete().eq('date', d).eq('room', room);
-    if (delError) { console.error('DELETE error:', delError); throw delError; }
-
-    const rows = CLEAN_STEPS.map(s => ({
-        date: d, room, step_key: s.key, step_name: s.name,
-        action: draftSteps[s.key], worker: currentUser, note: note || null
-    }));
-    const { error: insError } = await sb.from('room_logs').insert(rows);
-    if (insError) { console.error('INSERT error:', insError); throw insError; }
-}
-
-async function sbClearAll() {
-    await sb.from('room_logs').delete().neq('id', 0);
-    await sb.from('room_status').delete().neq('id', 0);
+    const { error } = await sb.from('room_cleaning_details').upsert({
+        date: d, room,
+        steps: steps,
+        note: note || '',
+        worker: currentUser,
+        created_at: new Date().toISOString()
+    }, { onConflict: 'date,room' });
+    if (error) { console.error('details upsert', error); throw error; }
 }
 
 /* ================================================================
-   قراءة الحالة المحلية
+   قراءة الحالة المحلية (خفيفة)
    ================================================================ */
-function getRoomState(room, date) {
+function getRoomStatusObj(room, date) {
     const d = date || currentDate;
-    if (!allData[d]) return null;
-    return allData[d][room] || null;
+    if (!allStatus[d] || !allStatus[d].__map__) return null;
+    return allStatus[d].__map__[room] || null;
 }
 function getRoomStatus(room, date) {
-    const d = date || currentDate;
-    if (!allData[d] || !allData[d].__status__) return null;
-    return allData[d].__status__[room] || null;
+    const o = getRoomStatusObj(room, date);
+    return o ? o.status : null;
 }
 function getRoomStatusWorker(room, date) {
-    const d = date || currentDate;
-    if (!allData[d] || !allData[d].__statusWorker__) return null;
-    return allData[d].__statusWorker__[room] || null;
+    const o = getRoomStatusObj(room, date);
+    return o ? o.worker : null;
 }
 function isRoomClean(room, date) {
-    const st = getRoomState(room, date);
-    return !!(st && st.approved && st.steps && Object.keys(st.steps).length >= CLEAN_STEPS.length);
+    return getRoomStatus(room, date) === 'clean';
 }
 function getRoomCleaner(room, date) {
-    const st = getRoomState(room, date);
-    return (st && st.approved) ? st.cleanedBy : null;
+    if (!isRoomClean(room, date)) return null;
+    const o = getRoomStatusObj(room, date);
+    return o ? o.worker : null;
 }
 
 /* ================================================================
-   Realtime — مزامنة لحظية بين الأجهزة
+   Realtime — إعادة جلب خفيفة لحالات الغرف فقط
    ================================================================ */
 function setLiveIndicator(connected) {
     const el = document.getElementById('liveIndicator');
@@ -670,12 +685,12 @@ function startRealtime() {
     realtimeChannel = sb
         .channel('hmh-realtime-' + currentDate)
         .on('postgres_changes',
-            { event: '*', schema: 'public', table: 'room_logs', filter: `date=eq.${currentDate}` },
-            (payload) => handleRealtimeChange('room_logs', payload)
+            { event: '*', schema: 'public', table: 'room_status', filter: `date=eq.${currentDate}` },
+            (payload) => handleStatusChange(payload)
         )
         .on('postgres_changes',
-            { event: '*', schema: 'public', table: 'room_status', filter: `date=eq.${currentDate}` },
-            (payload) => handleRealtimeChange('room_status', payload)
+            { event: '*', schema: 'public', table: 'room_cleaning_details', filter: `date=eq.${currentDate}` },
+            (payload) => handleDetailsChange(payload)
         )
         .subscribe((status) => {
             console.log('Realtime status:', status);
@@ -683,25 +698,41 @@ function startRealtime() {
         });
 }
 
-function handleRealtimeChange(table, payload) {
+function handleStatusChange(payload) {
     clearTimeout(realtimeDebounce);
     realtimeDebounce = setTimeout(async () => {
         try {
-            await fetchDayData(currentDate);
-            const modalOpen = document.getElementById('roomModal').classList.contains('open');
-            if (modalOpen && currentRoom) {
-                const st = getRoomState(currentRoom);
-                if (st && st.approved) renderRoomModalBody(currentRoom);
-            } else {
-                renderFloorPage(currentFloor);
-            }
-            if (document.getElementById('dataPage').classList.contains('open')) {
-                renderDataPage();
-            }
+            /* إعادة جلب حالات الغرف فقط (خفيف جداً) */
+            await fetchStatusForDate(currentDate);
+            refreshVisibleViews();
         } catch (e) {
-            console.error('Realtime refresh error:', e);
+            console.error('Realtime status refresh error:', e);
         }
-    }, 300);
+    }, 250);
+}
+
+function handleDetailsChange(payload) {
+    /* عند تغيير تفاصيل تنظيف، نُبطل الكاش لتلك الغرفة فقط */
+    const room = payload && payload.new && payload.new.room ? payload.new.room : null;
+    if (room && detailsCache[currentDate] && detailsCache[currentDate][room]) {
+        delete detailsCache[currentDate][room];
+    }
+    /* إذا كانت نافذة الغرفة مفتوحة على هذه الغرفة، نعيد تحميلها */
+    if (room && currentRoom === room && document.getElementById('roomModal').classList.contains('open')) {
+        reloadRoomModalBody(room);
+    }
+}
+
+function refreshVisibleViews() {
+    const modalOpen = document.getElementById('roomModal').classList.contains('open');
+    if (modalOpen && currentRoom) {
+        reloadRoomModalBody(currentRoom);
+    } else {
+        renderFloorPage(currentFloor);
+    }
+    if (document.getElementById('dataPage').classList.contains('open')) {
+        renderDataPage();
+    }
 }
 
 /* ================================================================
@@ -824,7 +855,6 @@ function openAssignModal(room) {
     optOcc.classList.toggle('active', status === 'occupied');
     optDep.classList.toggle('active', status === 'departed');
 
-    // منع تعيين نفس الحالة (إذا لم تكن نظيفة)
     if (!clean) {
         optOcc.disabled = (status === 'occupied');
         optDep.disabled = (status === 'departed');
@@ -852,11 +882,9 @@ async function applyRoomStatus(status) {
     showLoading('جاري الحفظ...');
     try {
         await sbSetRoomStatus(room, status);
-        if (!allData[currentDate]) allData[currentDate] = { __status__: {}, __statusWorker__: {} };
-        if (!allData[currentDate].__status__) allData[currentDate].__status__ = {};
-        if (!allData[currentDate].__statusWorker__) allData[currentDate].__statusWorker__ = {};
-        allData[currentDate].__status__[room] = status;
-        allData[currentDate].__statusWorker__[room] = currentUser;
+        if (!allStatus[currentDate]) allStatus[currentDate] = { __map__: {} };
+        if (!allStatus[currentDate].__map__) allStatus[currentDate].__map__ = {};
+        allStatus[currentDate].__map__[room] = { status, worker: currentUser };
         renderFloorPage(currentFloor);
         showToast('تم تعيين حالة الغرفة', 'success');
     } catch (e) {
@@ -918,8 +946,7 @@ function renderFloorPage(floor) {
     let cleanCount = 0, occupiedCount = 0, departedCount = 0, pendingCount = 0;
     rooms.forEach(room => {
         const status = getRoomStatus(room);
-        const clean = isRoomClean(room);
-        if (clean) cleanCount++;
+        if (status === 'clean') cleanCount++;
         else if (status === 'occupied') occupiedCount++;
         else if (status === 'departed') departedCount++;
         else pendingCount++;
@@ -934,28 +961,17 @@ function renderFloorPage(floor) {
     roomsGrid.innerHTML = rooms.map(room => {
         const status = getRoomStatus(room);
         const statusWorker = getRoomStatusWorker(room);
-        const clean = isRoomClean(room);
-        const cleaner = getRoomCleaner(room);
-        const st = getRoomState(room);
-        const draft = drafts[room];
-        const steps = (st && st.approved && st.steps) ? st.steps : (draft && draft.steps ? draft.steps : {});
-        let doneCount = 0, skipCount = 0;
-        Object.values(steps).forEach(v => { if (v === 'done') doneCount++; else if (v === 'skip') skipCount++; });
-        const completed = doneCount + skipCount;
-        const total = CLEAN_STEPS.length;
 
         let cardClass = '', statusText = 'غير معينة', statusClass = 'pending';
-        if (clean) { cardClass = 'clean'; statusText = 'نظيفة'; statusClass = 'clean'; }
+        if (status === 'clean') { cardClass = 'clean'; statusText = 'نظيفة'; statusClass = 'clean'; }
         else if (status === 'occupied') { cardClass = 'occupied-room'; statusText = 'مسكونة'; statusClass = 'occupied'; }
         else if (status === 'departed') { cardClass = 'departed-room'; statusText = 'مغادرة'; statusClass = 'departed'; }
-
-        if (!clean && completed > 0) statusText = `${statusText} • ${completed}/${total}`;
 
         const onclick = assignMode ? `openAssignModal('${room}')` : `confirmCleanRoom('${room}')`;
 
         let workerHtml = '';
-        if (clean && cleaner) {
-            workerHtml = `<div class="room-cleaner"><i class="fas fa-user-check"></i> ${escapeHtml(cleaner)}</div>`;
+        if (status === 'clean' && statusWorker) {
+            workerHtml = `<div class="room-cleaner"><i class="fas fa-user-check"></i> ${escapeHtml(statusWorker)}</div>`;
         } else if ((status === 'occupied' || status === 'departed') && statusWorker) {
             workerHtml = `<div class="room-status-worker"><i class="fas fa-user-pen"></i> ${escapeHtml(statusWorker)}</div>`;
         }
@@ -978,8 +994,7 @@ function renderFloorZero() {
         let c = 0, o = 0, d = 0, p = 0;
         rooms.forEach(room => {
             const status = getRoomStatus(room);
-            const clean = isRoomClean(room);
-            if (clean) c++;
+            if (status === 'clean') c++;
             else if (status === 'occupied') o++;
             else if (status === 'departed') d++;
             else p++;
@@ -1024,7 +1039,7 @@ function renderFloorZero() {
 function confirmCleanRoom(room) {
     const status = getRoomStatus(room);
     if (status === 'occupied') { openRoomModal(room); return; }
-    if (isRoomClean(room)) { openRoomModal(room); return; }
+    if (status === 'clean') { openRoomModal(room); return; }
     showConfirm(`هل تريد تنظيف الغرفة ${room}؟`, 'تنظيف', () => openRoomModal(room));
 }
 
@@ -1051,15 +1066,57 @@ function openRoomModal(room) {
     document.body.style.overflow = 'hidden';
 }
 
+/* إعادة تحميل جسم نافذة الغرفة (عند تغيير Realtime) */
+async function reloadRoomModalBody(room) {
+    if (!room) return;
+    const st = getRoomStatus(room);
+    if (st === 'occupied') {
+        document.getElementById('roomModalBody').innerHTML = `
+            <div class="occupied-msg">
+                <i class="fas fa-user-lock"></i>
+                <div class="om-title">الغرفة مسكونة</div>
+                <div class="om-sub">لا يمكن تنظيف هذه الغرفة لأنها مسكونة حالياً.</div>
+            </div>`;
+        return;
+    }
+    if (st === 'clean') {
+        /* نحتاج تفاصيل التنظيف — نُبطل الكاش ونجلبها */
+        if (detailsCache[currentDate]) delete detailsCache[currentDate][room];
+        document.getElementById('roomModalBody').innerHTML = `<div class="loading-msg">جاري تحميل التفاصيل...</div>`;
+        await fetchDetailsForRoom(currentDate, room);
+    }
+    renderRoomModalBody(room);
+}
+
+/* جسم نافذة الغرفة (يعتمد على الحالة + detailsCache) */
 function renderRoomModalBody(room) {
     const body = document.getElementById('roomModalBody');
-    const st = getRoomState(room) || { steps: {}, note: '', cleanedBy: null, approved: false };
-    const approved = st.approved === true;
-    const cleaner = st.cleanedBy || null;
+    const status = getRoomStatus(room);
 
-    if (approved) {
-        const steps = st.steps || {};
-        const note = st.note || '';
+    /* مسكونة */
+    if (status === 'occupied') {
+        body.innerHTML = `
+            <div class="occupied-msg">
+                <i class="fas fa-user-lock"></i>
+                <div class="om-title">الغرفة مسكونة</div>
+                <div class="om-sub">لا يمكن تنظيف هذه الغرفة لأنها مسكونة حالياً.<br>يرجى تعيين حالتها إلى "مغادرة" أولاً من زر "تعيين الغرف".</div>
+            </div>`;
+        return;
+    }
+
+    /* نظيفة — نعرض التفاصيل من الكاش */
+    if (status === 'clean') {
+        const d = (detailsCache[currentDate] && detailsCache[currentDate][room]) || null;
+        if (!d || !d.loaded) {
+            body.innerHTML = `<div class="loading-msg">جاري تحميل التفاصيل...</div>`;
+            fetchDetailsForRoom(currentDate, room).then(() => {
+                if (currentRoom === room) renderRoomModalBody(room);
+            });
+            return;
+        }
+        const steps = d.steps || {};
+        const note = d.note || '';
+        const cleaner = d.worker || getRoomCleaner(room) || '';
         const stepsHtml = CLEAN_STEPS.map(s => {
             const state = steps[s.key] || null;
             const cls = state === 'done' ? 'done' : state === 'skip' ? 'skipped' : '';
@@ -1080,7 +1137,7 @@ function renderRoomModalBody(room) {
             <div class="clean-msg">
                 <i class="fas fa-circle-check"></i>
                 <div class="cm-title">الغرفة نظيفة</div>
-                <div class="cm-sub">تم اعتماد تنظيف هذه الغرفة بواسطة<br><strong style="color:#4ade80;">${escapeHtml(cleaner || '')}</strong></div>
+                <div class="cm-sub">تم اعتماد تنظيف هذه الغرفة بواسطة<br><strong style="color:#4ade80;">${escapeHtml(cleaner)}</strong></div>
             </div>
             <div class="room-notes-box" style="margin-top:14px;">
                 <label><i class="fas fa-pen"></i> ملاحظات الغرفة</label>
@@ -1090,7 +1147,8 @@ function renderRoomModalBody(room) {
         return;
     }
 
-    const draft = drafts[room] || { steps: {}, note: '' };
+    /* غير معينة أو مغادرة — نموذج التنظيف (drafts) */
+    const draft = getDraft(room);
     const dsteps = draft.steps || {};
     const dnote = draft.note || '';
     let doneCount = 0, skipCount = 0;
@@ -1153,24 +1211,39 @@ function renderRoomModalBody(room) {
     body.innerHTML = summaryHtml + notesHtml + stepsHtml + approveHtml;
 }
 
+/* ================================================================
+   Drafts (مسودات التنظيف — في localStorage)
+   ================================================================ */
+function getDraft(room) {
+    const raw = localStorage.getItem(`HMH_DRAFT_${currentDate}_${room}`);
+    if (!raw) return { steps: {}, note: '' };
+    try { return JSON.parse(raw); } catch (e) { return { steps: {}, note: '' }; }
+}
+function saveDraft(room, draft) {
+    localStorage.setItem(`HMH_DRAFT_${currentDate}_${room}`, JSON.stringify(draft));
+}
+function deleteDraft(room) {
+    localStorage.removeItem(`HMH_DRAFT_${currentDate}_${room}`);
+}
+
 function handleDraftStep(room, stepKey, action) {
-    if (!drafts[room]) drafts[room] = { steps: {}, note: '' };
-    if (!drafts[room].steps) drafts[room].steps = {};
-    drafts[room].steps[stepKey] = action;
-    saveDrafts();
+    const draft = getDraft(room);
+    if (!draft.steps) draft.steps = {};
+    draft.steps[stepKey] = action;
+    saveDraft(room, draft);
     renderRoomModalBody(room);
 }
 
 function handleNoteBlur(room) {
     const el = document.getElementById('roomNoteInput');
     if (!el) return;
-    if (!drafts[room]) drafts[room] = { steps: {}, note: '' };
-    drafts[room].note = el.value;
-    saveDrafts();
+    const draft = getDraft(room);
+    draft.note = el.value;
+    saveDraft(room, draft);
 }
 
 async function handleApprove(room) {
-    const draft = drafts[room];
+    const draft = getDraft(room);
     if (!draft || !draft.steps) { showToast('لا توجد خطوات محددة', 'error'); return; }
     for (const s of CLEAN_STEPS) {
         if (draft.steps[s.key] !== 'done' && draft.steps[s.key] !== 'skip') {
@@ -1179,15 +1252,29 @@ async function handleApprove(room) {
     }
     showLoading('جاري اعتماد التنظيف...');
     try {
-        await sbApproveRoom(room, currentDate, draft.steps, draft.note || '');
-        if (!allData[currentDate]) allData[currentDate] = { __status__: {}, __statusWorker__: {} };
-        if (!allData[currentDate][room]) allData[currentDate][room] = { steps: {}, note: '', cleanedBy: null, approved: false };
-        allData[currentDate][room].steps = { ...draft.steps };
-        allData[currentDate][room].note = draft.note || '';
-        allData[currentDate][room].cleanedBy = currentUser;
-        allData[currentDate][room].approved = true;
-        delete drafts[room];
-        saveDrafts();
+        /* 1. حفظ تفاصيل التنظيف */
+        await sbSaveCleaningDetails(room, draft.steps, draft.note || '');
+        /* 2. تحديث حالة الغرفة إلى نظيفة */
+        await sbSetRoomStatus(room, 'clean');
+
+        /* 3. تحديث الحالة المحلية */
+        if (!allStatus[currentDate]) allStatus[currentDate] = { __map__: {} };
+        if (!allStatus[currentDate].__map__) allStatus[currentDate].__map__ = {};
+        allStatus[currentDate].__map__[room] = { status: 'clean', worker: currentUser };
+
+        /* 4. تحديث كاش التفاصيل */
+        if (!detailsCache[currentDate]) detailsCache[currentDate] = {};
+        detailsCache[currentDate][room] = {
+            steps: { ...draft.steps },
+            note: draft.note || '',
+            worker: currentUser,
+            loaded: true
+        };
+
+        /* 5. حذف المسودة */
+        deleteDraft(room);
+
+        /* 6. تحديث الواجهة */
         renderRoomModalBody(room);
         renderFloorPage(currentFloor);
         showToast('تم اعتماد التنظيف بنجاح', 'success');
@@ -1220,7 +1307,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ================================================================
-   صفحة الجدول
+   صفحة الجدول — حالات الغرف لآخر 7 أيام
    ================================================================ */
 function openDataPage() {
     renderDataPage();
@@ -1236,88 +1323,72 @@ async function renderDataPage() {
     const body = document.getElementById('dataPageBody');
     body.innerHTML = `<div class="data-empty"><i class="fas fa-spinner fa-spin" style="font-size:28px;display:block;margin-bottom:10px;"></i>جاري التحميل...</div>`;
 
-    const filterDate = document.getElementById('filterDate').value;
-    let query = sb.from('room_logs').select('*').not('step_key', 'is', null);
-    if (filterDate) query = query.eq('date', filterDate);
-    const { data, error } = await query.order('date', { ascending: false }).order('room', { ascending: true }).order('id', { ascending: true });
+    const data = await fetchLast7DaysStatus();
+    tableCache = data;
 
-    if (error) { body.innerHTML = `<div class="data-empty">فشل التحميل — تحقق من الاتصال</div>`; return; }
     if (!data || data.length === 0) {
-        body.innerHTML = `<div class="data-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد بيانات معتمدة بعد</div>`;
+        body.innerHTML = `<div class="data-empty"><i class="fas fa-inbox" style="font-size:32px;display:block;margin-bottom:10px;"></i>لا توجد بيانات في آخر 7 أيام</div>`;
         return;
     }
 
-    const orderMap = {};
-    CLEAN_STEPS.forEach((s, i) => orderMap[s.key] = i);
+    /* ترتيب: التاريخ تنازلي ثم الغرفة تصاعدي */
     data.sort((a, b) => {
         if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-        if (a.room !== b.room) return a.room.localeCompare(b.room, 'ar', { numeric: true });
-        return (orderMap[a.step_key] || 0) - (orderMap[b.step_key] || 0);
+        return String(a.room).localeCompare(String(b.room), 'ar', { numeric: true });
     });
+
+    const statusLabel = (s) => {
+        if (s === 'clean') return 'نظيفة';
+        if (s === 'occupied') return 'مسكونة';
+        if (s === 'departed') return 'مغادرة';
+        return 'غير معينة';
+    };
+    const statusClass = (s) => {
+        if (s === 'clean') return 'st-clean';
+        if (s === 'occupied') return 'st-occupied';
+        if (s === 'departed') return 'st-departed';
+        return 'st-pending';
+    };
 
     body.innerHTML = `
         <table class="data-table">
             <thead><tr>
-                <th>التاريخ</th><th>الوقت</th><th>الغرفة</th><th>الخطوة</th><th>الزر</th><th>الاسم</th>
+                <th>التاريخ</th><th>الغرفة</th><th>الحالة</th><th>بواسطة</th>
             </tr></thead>
             <tbody>
                 ${data.map(r => `
                     <tr>
                         <td>${escapeHtml(r.date)}</td>
-                        <td>${escapeHtml(formatTime(r.created_at))}</td>
                         <td>${escapeHtml(r.room)}</td>
-                        <td>${escapeHtml(r.step_name || r.step_key)}</td>
-                        <td class="${r.action === 'done' ? 'done' : 'skip'}">${r.action === 'done' ? 'تمت' : 'متجاوزة'}</td>
+                        <td class="${statusClass(r.status)}">${statusLabel(r.status)}</td>
                         <td>${escapeHtml(r.worker || '')}</td>
                     </tr>`).join('')}
             </tbody>
         </table>`;
 }
 
-function formatTime(iso) {
-    try {
-        const d = new Date(iso);
-        return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
-    } catch (e) { return ''; }
-}
-
 async function exportCSV() {
-    const filterDate = document.getElementById('filterDate').value;
-    let query = sb.from('room_logs').select('*').not('step_key', 'is', null);
-    if (filterDate) query = query.eq('date', filterDate);
-    const { data, error } = await query.order('date', { ascending: false });
-    if (error || !data) { showToast('فشل التصدير', 'error'); return; }
-    const orderMap = {};
-    CLEAN_STEPS.forEach((s, i) => orderMap[s.key] = i);
-    data.sort((a, b) => {
-        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-        if (a.room !== b.room) return a.room.localeCompare(b.room, 'ar', { numeric: true });
-        return (orderMap[a.step_key] || 0) - (orderMap[b.step_key] || 0);
-    });
-    const rows = [['التاريخ','الوقت','الغرفة','الخطوة','الزر','الاسم']];
-    data.forEach(r => rows.push([
-        r.date, formatTime(r.created_at), r.room, r.step_name || r.step_key,
-        r.action === 'done' ? 'تمت' : 'متجاوزة', r.worker || ''
-    ]));
-    const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `HMH_ROOMS_${todayStr()}.csv`;
-    a.click();
-}
-
-async function clearAllData() {
-    if (!confirm('سيتم مسح كل البيانات نهائياً من قاعدة البيانات. هل أنت متأكد؟')) return;
-    showLoading('جاري المسح...');
+    showLoading('جاري التصدير...');
     try {
-        await sbClearAll();
-        allData = {}; drafts = {}; saveDrafts();
-        renderDataPage();
-        renderFloorPage(currentFloor);
-        showToast('تم مسح كل البيانات', 'success');
+        const data = tableCache || await fetchLast7DaysStatus();
+        if (!data || data.length === 0) { showToast('لا توجد بيانات', 'error'); hideLoading(); return; }
+        const statusLabel = (s) => {
+            if (s === 'clean') return 'نظيفة';
+            if (s === 'occupied') return 'مسكونة';
+            if (s === 'departed') return 'مغادرة';
+            return 'غير معينة';
+        };
+        const rows = [['التاريخ','الغرفة','الحالة','بواسطة']];
+        data.forEach(r => rows.push([r.date, r.room, statusLabel(r.status), r.worker || '']));
+        const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+        const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `HMH_STATUS_${todayStr()}.csv`;
+        a.click();
+        showToast('تم التصدير', 'success');
     } catch (e) {
-        showToast('فشل المسح', 'error');
+        showToast('فشل التصدير', 'error');
     }
     hideLoading();
 }
@@ -1335,10 +1406,9 @@ function escapeHtml(str) {
    ================================================================ */
 async function startApp() {
     currentDate = todayStr();
-    loadDrafts();
     showLoading('جاري تحميل البيانات...');
     try {
-        await fetchDayData(currentDate);
+        await fetchStatusForDate(currentDate);
     } catch (e) {
         console.error(e);
         showToast('فشل تحميل البيانات — تحقق من الاتصال', 'error');
