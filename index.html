@@ -228,6 +228,7 @@
     .login-form input:focus { outline: none; border-color: #fbbf24; }
     .login-form button { padding: 12px; border-radius: 8px; border: none; background: linear-gradient(135deg, #fbbf24, #d4a373); color: #060810; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
     .login-form button:hover { filter: brightness(1.1); }
+    .login-error { font-size: 12px; color: #f87171; font-weight: 800; text-align: center; min-height: 16px; }
 
     .data-page { position: fixed; inset: 0; z-index: 150; background: #060810; display: none; flex-direction: column; overflow: hidden; }
     .data-page.open { display: flex; }
@@ -277,6 +278,24 @@
     .code-modal-card .cm-btn.cancel { background: #141928; border-color: #232a3d; color: #94a3b8; }
     .code-modal-card .cm-btn.cancel:hover { border-color: #ef4444; color: #ef4444; }
 
+    /* نافذة تغيير اسم المستخدم */
+    .rename-modal { position: fixed; inset: 0; z-index: 176; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .rename-modal.open { display: flex; }
+    .rename-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 360px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); text-align: center; }
+    .rename-modal-card .rm-icon { font-size: 36px; color: #fbbf24; margin-bottom: 10px; }
+    .rename-modal-card .rm-title { font-size: 16px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; }
+    .rename-modal-card .rm-sub { font-size: 12px; color: #94a3b8; font-weight: 600; margin-bottom: 14px; }
+    .rename-modal-card label { display: block; text-align: right; font-size: 12px; font-weight: 800; color: #94a3b8; margin-bottom: 5px; margin-top: 8px; }
+    .rename-modal-card input { width: 100%; padding: 12px; border-radius: 8px; background: #060810; border: 1.5px solid #232a3d; color: #e2e8f0; font-family: inherit; font-size: 14px; font-weight: 700; text-align: center; margin-bottom: 6px; }
+    .rename-modal-card input:focus { outline: none; border-color: #fbbf24; }
+    .rename-modal-card .rm-error { font-size: 12px; color: #f87171; font-weight: 800; margin-bottom: 10px; min-height: 16px; }
+    .rename-modal-card .rm-actions { display: flex; gap: 8px; margin-top: 6px; }
+    .rename-modal-card .rm-btn { flex: 1; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s; border: 1.5px solid transparent; }
+    .rename-modal-card .rm-btn.confirm { background: linear-gradient(135deg, #22c55e, #16a34a); color: #060810; }
+    .rename-modal-card .rm-btn.confirm:hover { filter: brightness(1.1); }
+    .rename-modal-card .rm-btn.cancel { background: #141928; border-color: #232a3d; color: #94a3b8; }
+    .rename-modal-card .rm-btn.cancel:hover { border-color: #ef4444; color: #ef4444; }
+
     .confirm-modal { position: fixed; inset: 0; z-index: 170; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .confirm-modal.open { display: flex; }
     .confirm-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 340px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); text-align: center; }
@@ -300,6 +319,8 @@
     .options-option.cancel:hover { border-color: #ef4444; color: #ef4444; }
     .options-option.logout { color: #f87171; border-color: rgba(239,68,68,0.3); }
     .options-option.logout:hover { border-color: #ef4444; background: rgba(239,68,68,0.1); }
+    .options-option.rename { color: #a78bfa; border-color: rgba(167,139,250,0.3); }
+    .options-option.rename:hover { border-color: #a78bfa; background: rgba(167,139,250,0.1); }
 
     .foot-note { text-align: center; font-size: 11px; color: #64748b; padding: 16px; font-weight: 600; }
 
@@ -357,6 +378,7 @@
     <div class="login-sub">برجاء إدخال اسمك للبدء</div>
     <div class="login-form">
         <input type="text" id="userNameInput" placeholder="برجاء إدخال اسمك" autocomplete="off">
+        <div class="login-error" id="loginError"></div>
         <button onclick="submitLogin()">دخول</button>
     </div>
 </div>
@@ -450,6 +472,24 @@
     </div>
 </div>
 
+<!-- نافذة تغيير اسم المستخدم -->
+<div class="rename-modal" id="renameModal">
+    <div class="rename-modal-card">
+        <div class="rm-icon"><i class="fas fa-user-pen"></i></div>
+        <div class="rm-title">تغيير اسم المستخدم</div>
+        <div class="rm-sub">أدخل كلمة المرور والاسم الجديد</div>
+        <label for="renamePassword">كلمة المرور</label>
+        <input type="password" id="renamePassword" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+        <label for="renameName">الاسم الجديد</label>
+        <input type="text" id="renameName" placeholder="أدخل الاسم الجديد (4 أحرف على الأقل)" autocomplete="off">
+        <div class="rm-error" id="renameError"></div>
+        <div class="rm-actions">
+            <button class="rm-btn confirm" onclick="submitRename()">تأكيد</button>
+            <button class="rm-btn cancel" onclick="closeRenameModal()">إلغاء</button>
+        </div>
+    </div>
+</div>
+
 <div class="confirm-modal" id="confirmModal">
     <div class="confirm-modal-card">
         <div class="cm-icon" id="confirmIcon"><i class="fas fa-question-circle"></i></div>
@@ -467,6 +507,7 @@
         <div class="om-options">
             <button class="options-option" onclick="optionsAssign()"><i class="fas fa-user-tag"></i> تعيين الغرف</button>
             <button class="options-option" onclick="optionsTable()"><i class="fas fa-table"></i> الجدول</button>
+            <button class="options-option rename" onclick="optionsRename()"><i class="fas fa-user-pen"></i> تغيير اسم المستخدم</button>
             <button class="options-option logout" onclick="logout()"><i class="fas fa-right-from-bracket"></i> خروج</button>
             <button class="options-option cancel" onclick="closeOptionsModal()"><i class="fas fa-xmark"></i> إلغاء</button>
         </div>
@@ -483,6 +524,9 @@ const SUPABASE_KEY = 'sb_publishable_J8XqNl6HUVlRKiRGDqP7vQ_l0j6QWWx';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const RECEPTION_CODE = '1199';
+const RENAME_PASSWORD = '1212';
+const USER_NAME_KEY = 'HMH_USER_NAME';
+const MIN_NAME_LENGTH = 4;
 
 /* ================================================================
    خطوات التنظيف
@@ -522,19 +566,8 @@ let currentDate = todayStr();
 let assignMode = false;
 let assigningRoom = null;
 
-/* ================================================================
-   الهيكلة الجديدة للبيانات
-   ================================================================
-   allStatus[date] = {
-       __map__: { room: { status, worker } }  // من جدول room_status (خفيف)
-   }
-   detailsCache[date][room] = { steps, note, worker, loaded: true }
-   // تفاصيل التنظيف تُجلب فقط عند الحاجة (فتح غرفة نظيفة)
-   ================================================================ */
 let allStatus = {};
 let detailsCache = {};
-
-/* الأيام السبعة الأخيرة للجدول */
 let tableCache = null;
 
 let realtimeChannel = null;
@@ -553,10 +586,21 @@ function dateOffsetStr(days) {
 }
 
 /* ================================================================
+   إدارة اسم المستخدم (LocalStorage)
+   ================================================================ */
+function getSavedUserName() {
+    try {
+        const v = localStorage.getItem(USER_NAME_KEY);
+        return v && v.trim().length >= MIN_NAME_LENGTH ? v.trim() : null;
+    } catch (e) { return null; }
+}
+function saveUserName(name) {
+    try { localStorage.setItem(USER_NAME_KEY, name); } catch (e) {}
+}
+
+/* ================================================================
    Supabase — قراءة (خفيفة)
    ================================================================ */
-
-/* جلب حالات الغرف ليوم واحد فقط (جدول room_status — خفيف جداً) */
 async function fetchStatusForDate(date) {
     const { data, error } = await sb
         .from('room_status')
@@ -572,7 +616,6 @@ async function fetchStatusForDate(date) {
     return map;
 }
 
-/* جلب تفاصيل تنظيف غرفة واحدة فقط (عند الحاجة) */
 async function fetchDetailsForRoom(date, room) {
     if (!detailsCache[date]) detailsCache[date] = {};
     if (detailsCache[date][room] && detailsCache[date][room].loaded) {
@@ -600,9 +643,8 @@ async function fetchDetailsForRoom(date, room) {
     return detailsCache[date][room];
 }
 
-/* جلب حالات آخر 7 أيام (لصفحة الجدول) */
 async function fetchLast7DaysStatus() {
-    const start = dateOffsetStr(-6); // 7 أيام شاملة اليوم
+    const start = dateOffsetStr(-6);
     const { data, error } = await sb
         .from('room_status')
         .select('date,room,status,worker')
@@ -617,8 +659,6 @@ async function fetchLast7DaysStatus() {
 /* ================================================================
    Supabase — كتابة
    ================================================================ */
-
-/* حفظ حالة غرفة (upsert) */
 async function sbSetRoomStatus(room, status, date) {
     const d = date || currentDate;
     const { error } = await sb.from('room_status').upsert({
@@ -627,7 +667,6 @@ async function sbSetRoomStatus(room, status, date) {
     if (error) { console.error(error); throw error; }
 }
 
-/* حفظ تفاصيل التنظيف (upsert) */
 async function sbSaveCleaningDetails(room, steps, note, date) {
     const d = date || currentDate;
     const { error } = await sb.from('room_cleaning_details').upsert({
@@ -702,7 +741,6 @@ function handleStatusChange(payload) {
     clearTimeout(realtimeDebounce);
     realtimeDebounce = setTimeout(async () => {
         try {
-            /* إعادة جلب حالات الغرف فقط (خفيف جداً) */
             await fetchStatusForDate(currentDate);
             refreshVisibleViews();
         } catch (e) {
@@ -712,12 +750,10 @@ function handleStatusChange(payload) {
 }
 
 function handleDetailsChange(payload) {
-    /* عند تغيير تفاصيل تنظيف، نُبطل الكاش لتلك الغرفة فقط */
     const room = payload && payload.new && payload.new.room ? payload.new.room : null;
     if (room && detailsCache[currentDate] && detailsCache[currentDate][room]) {
         delete detailsCache[currentDate][room];
     }
-    /* إذا كانت نافذة الغرفة مفتوحة على هذه الغرفة، نعيد تحميلها */
     if (room && currentRoom === room && document.getElementById('roomModal').classList.contains('open')) {
         reloadRoomModalBody(room);
     }
@@ -759,8 +795,15 @@ function showToast(msg, type) {
    ================================================================ */
 async function submitLogin() {
     const val = document.getElementById('userNameInput').value.trim();
-    if (!val) { alert('برجاء إدخال اسمك'); return; }
+    const errEl = document.getElementById('loginError');
+    if (!val) { errEl.textContent = 'برجاء إدخال اسمك'; return; }
+    if (val.length < MIN_NAME_LENGTH) {
+        errEl.textContent = `الاسم يجب أن يكون ${MIN_NAME_LENGTH} أحرف على الأقل`;
+        return;
+    }
+    errEl.textContent = '';
     currentUser = val;
+    saveUserName(val);
     document.getElementById('loginScreen').classList.add('hidden');
     await startApp();
 }
@@ -811,9 +854,13 @@ function optionsTable() {
     closeOptionsModal();
     openDataPage();
 }
+function optionsRename() {
+    closeOptionsModal();
+    openRenameModal();
+}
 
 /* ================================================================
-   نافذة إدخال الكود
+   نافذة إدخال كود الاستقبال
    ================================================================ */
 function openCodeModal() {
     document.getElementById('codeInput').value = '';
@@ -838,6 +885,51 @@ function submitCode() {
         document.getElementById('codeInput').value = '';
         document.getElementById('codeInput').focus();
     }
+}
+
+/* ================================================================
+   نافذة تغيير اسم المستخدم
+   ================================================================ */
+function openRenameModal() {
+    document.getElementById('renamePassword').value = '';
+    document.getElementById('renameName').value = currentUser || '';
+    document.getElementById('renameError').textContent = '';
+    document.getElementById('renameModal').classList.add('open');
+    setTimeout(() => document.getElementById('renamePassword').focus(), 50);
+}
+function closeRenameModal() {
+    document.getElementById('renameModal').classList.remove('open');
+}
+function submitRename() {
+    const pass = document.getElementById('renamePassword').value.trim();
+    const newName = document.getElementById('renameName').value.trim();
+    const errEl = document.getElementById('renameError');
+
+    if (pass !== RENAME_PASSWORD) {
+        errEl.textContent = 'كلمة المرور غير صحيحة';
+        document.getElementById('renamePassword').value = '';
+        document.getElementById('renamePassword').focus();
+        return;
+    }
+    if (!newName) {
+        errEl.textContent = 'برجاء إدخال الاسم الجديد';
+        return;
+    }
+    if (newName.length < MIN_NAME_LENGTH) {
+        errEl.textContent = `الاسم يجب أن يكون ${MIN_NAME_LENGTH} أحرف على الأقل`;
+        return;
+    }
+    if (newName === currentUser) {
+        errEl.textContent = 'الاسم الجديد مطابق للاسم الحالي';
+        return;
+    }
+
+    currentUser = newName;
+    saveUserName(newName);
+    errEl.textContent = '';
+    closeRenameModal();
+    renderFloorPage(currentFloor);
+    showToast('تم تغيير اسم المستخدم بنجاح', 'success');
 }
 
 /* ================================================================
@@ -1066,7 +1158,6 @@ function openRoomModal(room) {
     document.body.style.overflow = 'hidden';
 }
 
-/* إعادة تحميل جسم نافذة الغرفة (عند تغيير Realtime) */
 async function reloadRoomModalBody(room) {
     if (!room) return;
     const st = getRoomStatus(room);
@@ -1080,7 +1171,6 @@ async function reloadRoomModalBody(room) {
         return;
     }
     if (st === 'clean') {
-        /* نحتاج تفاصيل التنظيف — نُبطل الكاش ونجلبها */
         if (detailsCache[currentDate]) delete detailsCache[currentDate][room];
         document.getElementById('roomModalBody').innerHTML = `<div class="loading-msg">جاري تحميل التفاصيل...</div>`;
         await fetchDetailsForRoom(currentDate, room);
@@ -1088,12 +1178,10 @@ async function reloadRoomModalBody(room) {
     renderRoomModalBody(room);
 }
 
-/* جسم نافذة الغرفة (يعتمد على الحالة + detailsCache) */
 function renderRoomModalBody(room) {
     const body = document.getElementById('roomModalBody');
     const status = getRoomStatus(room);
 
-    /* مسكونة */
     if (status === 'occupied') {
         body.innerHTML = `
             <div class="occupied-msg">
@@ -1104,7 +1192,6 @@ function renderRoomModalBody(room) {
         return;
     }
 
-    /* نظيفة — نعرض التفاصيل من الكاش */
     if (status === 'clean') {
         const d = (detailsCache[currentDate] && detailsCache[currentDate][room]) || null;
         if (!d || !d.loaded) {
@@ -1147,7 +1234,6 @@ function renderRoomModalBody(room) {
         return;
     }
 
-    /* غير معينة أو مغادرة — نموذج التنظيف (drafts) */
     const draft = getDraft(room);
     const dsteps = draft.steps || {};
     const dnote = draft.note || '';
@@ -1252,17 +1338,13 @@ async function handleApprove(room) {
     }
     showLoading('جاري اعتماد التنظيف...');
     try {
-        /* 1. حفظ تفاصيل التنظيف */
         await sbSaveCleaningDetails(room, draft.steps, draft.note || '');
-        /* 2. تحديث حالة الغرفة إلى نظيفة */
         await sbSetRoomStatus(room, 'clean');
 
-        /* 3. تحديث الحالة المحلية */
         if (!allStatus[currentDate]) allStatus[currentDate] = { __map__: {} };
         if (!allStatus[currentDate].__map__) allStatus[currentDate].__map__ = {};
         allStatus[currentDate].__map__[room] = { status: 'clean', worker: currentUser };
 
-        /* 4. تحديث كاش التفاصيل */
         if (!detailsCache[currentDate]) detailsCache[currentDate] = {};
         detailsCache[currentDate][room] = {
             steps: { ...draft.steps },
@@ -1271,10 +1353,8 @@ async function handleApprove(room) {
             loaded: true
         };
 
-        /* 5. حذف المسودة */
         deleteDraft(room);
 
-        /* 6. تحديث الواجهة */
         renderRoomModalBody(room);
         renderFloorPage(currentFloor);
         showToast('تم اعتماد التنظيف بنجاح', 'success');
@@ -1297,11 +1377,14 @@ document.addEventListener('keydown', (e) => {
         closeAssignModal();
         closeOptionsModal();
         closeCodeModal();
+        closeRenameModal();
         confirmNo();
     }
     if (e.key === 'Enter') {
         if (document.getElementById('codeModal').classList.contains('open')) {
             submitCode();
+        } else if (document.getElementById('renameModal').classList.contains('open')) {
+            submitRename();
         }
     }
 });
@@ -1331,7 +1414,6 @@ async function renderDataPage() {
         return;
     }
 
-    /* ترتيب: التاريخ تنازلي ثم الغرفة تصاعدي */
     data.sort((a, b) => {
         if (a.date !== b.date) return a.date < b.date ? 1 : -1;
         return String(a.room).localeCompare(String(b.room), 'ar', { numeric: true });
@@ -1419,7 +1501,16 @@ async function startApp() {
     startRealtime();
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+    const saved = getSavedUserName();
+    if (saved) {
+        /* يتجاوز شاشة الدخول مباشرة */
+        currentUser = saved;
+        document.getElementById('loginScreen').classList.add('hidden');
+        await startApp();
+        return;
+    }
+    /* أول مرة — عرض شاشة الدخول */
     const inp = document.getElementById('userNameInput');
     if (inp) {
         inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitLogin(); });
