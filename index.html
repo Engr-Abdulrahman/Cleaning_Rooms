@@ -41,7 +41,6 @@
     }
     .header-btn:hover { border-color: #fbbf24; color: #fbbf24; }
     .header-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
-    .header-btn.active-tab { border-color: #fbbf24; color: #fbbf24; background: rgba(251,191,36,0.1); }
 
     .live-dot {
         display: inline-block; width: 8px; height: 8px; border-radius: 50%;
@@ -76,7 +75,7 @@
         border-color: #a78bfa; color: #060810;
     }
 
-    .app-content { max-width: 900px; margin: 0 auto; padding: 16px; padding-bottom: 90px; }
+    .app-content { max-width: 900px; margin: 0 auto; padding: 16px; padding-bottom: 30px; }
 
     .welcome-card {
         background: linear-gradient(135deg, #14281f, #141928);
@@ -132,19 +131,21 @@
     .room-card.departed-room .room-number { color: #60a5fa; }
     .room-card.departed-room:hover { border-color: #60a5fa; box-shadow: 0 6px 20px rgba(59,130,246,0.15); }
 
-    .floor0-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (min-width: 500px) { .floor0-stats { grid-template-columns: repeat(4, 1fr); } }
-    .f0-card { background: linear-gradient(145deg, #141928, #0a0d18); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); padding: 14px 12px; text-align: center; }
-    .f0-card .f0-floor { font-size: 15px; font-weight: 800; color: #fbbf24; margin-bottom: 8px; }
-    .f0-card .f0-total { font-size: 11px; color: #94a3b8; font-weight: 700; margin-bottom: 8px; }
-    .f0-card .f0-rows { display: flex; flex-direction: column; gap: 4px; }
-    .f0-card .f0-row { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; padding: 3px 6px; border-radius: 4px; background: rgba(255,255,255,0.03); }
-    .f0-card .f0-row .lbl { color: #94a3b8; }
-    .f0-card .f0-row .val { font-weight: 800; }
-    .f0-card .f0-row.clean .val { color: #4ade80; }
-    .f0-card .f0-row.occupied .val { color: #f87171; }
-    .f0-card .f0-row.departed .val { color: #60a5fa; }
-    .f0-card .f0-row.pending .val { color: #94a3b8; }
+    /* جدول F0 الجديد */
+    .f0-table-wrap { background: linear-gradient(145deg, #141928, #0a0d18); border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); padding: 12px; margin-bottom: 14px; overflow-x: auto; }
+    .f0-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .f0-table th, .f0-table td { padding: 10px 8px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.06); white-space: nowrap; }
+    .f0-table th { color: #94a3b8; font-weight: 800; font-size: 12px; background: rgba(255,255,255,0.02); }
+    .f0-table th.clean { color: #4ade80; }
+    .f0-table th.occupied { color: #f87171; }
+    .f0-table th.departed { color: #60a5fa; }
+    .f0-table th.pending { color: #94a3b8; }
+    .f0-table td.f0-floor { font-weight: 800; color: #fbbf24; font-size: 14px; }
+    .f0-table td.f0-clean { color: #4ade80; font-weight: 800; }
+    .f0-table td.f0-occupied { color: #f87171; font-weight: 800; }
+    .f0-table td.f0-departed { color: #60a5fa; font-weight: 800; }
+    .f0-table td.f0-pending { color: #94a3b8; font-weight: 800; }
+    .f0-table tr:last-child td { border-bottom: none; }
 
     .grand-total { background: linear-gradient(145deg, #1a1428, #0a0d18); border-radius: 10px; border: 1px solid rgba(167,139,250,0.4); padding: 16px; margin-bottom: 14px; }
     .grand-total .gt-title { font-size: 14px; font-weight: 800; color: #a78bfa; margin-bottom: 10px; text-align: center; }
@@ -199,7 +200,6 @@
     .room-modal-summary .rms-badge.has-notes { background: rgba(251,191,36,0.15); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); }
     .room-modal-summary .rms-badge.all-ok { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
 
-    /* زر الاعتماد أصبح في نهاية القائمة (ليس عائماً) */
     .approve-section { margin-top: 14px; padding: 14px; background: #0a0d18; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); }
     .approve-btn { width: 100%; padding: 14px; border-radius: 8px; border: none; background: linear-gradient(135deg, #22c55e, #16a34a); color: #060810; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .approve-btn:hover:not(:disabled) { filter: brightness(1.1); }
@@ -254,14 +254,32 @@
     .assign-modal-card .am-options { display: flex; flex-direction: column; gap: 10px; }
     .assign-option { padding: 14px; border-radius: 8px; border: 1.5px solid #232a3d; background: #0a0d18; color: #e2e8f0; font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
     .assign-option.occupied { border-color: rgba(239,68,68,0.4); color: #f87171; }
-    .assign-option.occupied:hover { background: rgba(239,68,68,0.15); border-color: #f87171; }
+    .assign-option.occupied:hover:not(:disabled) { background: rgba(239,68,68,0.15); border-color: #f87171; }
     .assign-option.departed { border-color: rgba(59,130,246,0.4); color: #60a5fa; }
-    .assign-option.departed:hover { background: rgba(59,130,246,0.15); border-color: #60a5fa; }
+    .assign-option.departed:hover:not(:disabled) { background: rgba(59,130,246,0.15); border-color: #60a5fa; }
+    .assign-option:disabled { opacity: 0.4; cursor: not-allowed; }
     .assign-option.active { box-shadow: 0 0 0 2px currentColor inset; }
     .assign-modal-card .am-cancel { margin-top: 12px; width: 100%; padding: 10px; background: transparent; border: 1.5px solid #232a3d; color: #94a3b8; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
     .assign-modal-card .am-cancel:hover { border-color: #ef4444; color: #ef4444; }
+    .assign-modal-card .am-note { font-size: 11px; color: #94a3b8; text-align: center; margin-top: 10px; font-weight: 700; }
 
-    /* نافذة تأكيد داخلية */
+    /* نافذة إدخال الكود */
+    .code-modal { position: fixed; inset: 0; z-index: 175; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
+    .code-modal.open { display: flex; }
+    .code-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 340px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); text-align: center; }
+    .code-modal-card .cm-icon { font-size: 36px; color: #fbbf24; margin-bottom: 10px; }
+    .code-modal-card .cm-title { font-size: 16px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; }
+    .code-modal-card .cm-sub { font-size: 12px; color: #94a3b8; font-weight: 600; margin-bottom: 14px; }
+    .code-modal-card input { width: 100%; padding: 12px; border-radius: 8px; background: #060810; border: 1.5px solid #232a3d; color: #e2e8f0; font-family: inherit; font-size: 18px; font-weight: 800; text-align: center; letter-spacing: 4px; margin-bottom: 10px; }
+    .code-modal-card input:focus { outline: none; border-color: #fbbf24; }
+    .code-modal-card .cm-error { font-size: 12px; color: #f87171; font-weight: 800; margin-bottom: 10px; min-height: 16px; }
+    .code-modal-card .cm-actions { display: flex; gap: 8px; }
+    .code-modal-card .cm-btn { flex: 1; padding: 12px; border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.2s; border: 1.5px solid transparent; }
+    .code-modal-card .cm-btn.confirm { background: linear-gradient(135deg, #22c55e, #16a34a); color: #060810; }
+    .code-modal-card .cm-btn.confirm:hover { filter: brightness(1.1); }
+    .code-modal-card .cm-btn.cancel { background: #141928; border-color: #232a3d; color: #94a3b8; }
+    .code-modal-card .cm-btn.cancel:hover { border-color: #ef4444; color: #ef4444; }
+
     .confirm-modal { position: fixed; inset: 0; z-index: 170; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .confirm-modal.open { display: flex; }
     .confirm-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 340px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); text-align: center; }
@@ -274,13 +292,6 @@
     .confirm-modal-card .cm-btn.cancel { background: #141928; border-color: #232a3d; color: #94a3b8; }
     .confirm-modal-card .cm-btn.cancel:hover { border-color: #ef4444; color: #ef4444; }
 
-    /* زر التحديث العائم */
-    .fab-refresh { position: fixed; bottom: 20px; left: 20px; z-index: 90; width: 54px; height: 54px; border-radius: 50%; border: none; background: linear-gradient(135deg, #fbbf24, #d4a373); color: #060810; font-size: 20px; cursor: pointer; box-shadow: 0 4px 20px rgba(251,191,36,0.4); transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
-    .fab-refresh:hover { filter: brightness(1.1); transform: scale(1.05); }
-    .fab-refresh:active { transform: scale(0.95); }
-    .fab-refresh.hidden { display: none; }
-
-    /* نافذة الخيارات */
     .options-modal { position: fixed; inset: 0; z-index: 180; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 20px; }
     .options-modal.open { display: flex; }
     .options-modal-card { background: linear-gradient(145deg, #141928, #0a0d18); border: 1px solid rgba(251,191,36,0.3); border-radius: 12px; padding: 20px; width: 100%; max-width: 340px; box-shadow: 0 10px 40px rgba(0,0,0,0.7); }
@@ -290,6 +301,8 @@
     .options-option:hover { border-color: #fbbf24; color: #fbbf24; }
     .options-option.cancel { color: #94a3b8; }
     .options-option.cancel:hover { border-color: #ef4444; color: #ef4444; }
+    .options-option.logout { color: #f87171; border-color: rgba(239,68,68,0.3); }
+    .options-option.logout:hover { border-color: #ef4444; background: rgba(239,68,68,0.1); }
 
     .foot-note { text-align: center; font-size: 11px; color: #64748b; padding: 16px; font-weight: 600; }
 
@@ -305,7 +318,7 @@
     .toast.success { border-color: #22c55e; color: #4ade80; }
 
     @media (max-width: 640px) {
-        .app-content { padding: 12px; padding-bottom: 90px; }
+        .app-content { padding: 12px; }
         .welcome-card { padding: 16px; }
         .welcome-card .greet-name { font-size: 17px; }
         .building-tab { padding: 7px 13px; font-size: 14px; }
@@ -317,6 +330,8 @@
         .status-summary .ss-item .ss-count { font-size: 17px; }
         .status-summary .ss-item .ss-label { font-size: 9.5px; }
         .grand-total .gt-grid { grid-template-columns: repeat(3, 1fr); }
+        .f0-table { font-size: 12px; }
+        .f0-table th, .f0-table td { padding: 8px 6px; }
     }
 </style>
 </head>
@@ -366,7 +381,6 @@
     <div class="header-actions">
         <span id="liveIndicator" title="حالة الاتصال اللحظي"><span class="live-dot off"></span></span>
         <button class="header-btn" onclick="openOptionsModal()"><i class="fas fa-bars"></i> خيارات</button>
-        <button class="header-btn danger" onclick="logout()"><i class="fas fa-right-from-bracket"></i> خروج</button>
     </div>
 </div>
 
@@ -382,18 +396,13 @@
 
     <div id="floorZeroContent" style="display:none;">
         <div class="grand-total" id="grandTotal"></div>
-        <div class="floor0-stats" id="floorZeroStats"></div>
+        <div class="f0-table-wrap" id="floorZeroStats"></div>
     </div>
 
     <div class="rooms-grid" id="roomsGrid"></div>
 
     <div class="foot-note">© نظام قائمة تنظيف غرف فندق حياة المدينة</div>
 </div>
-
-<!-- زر التحديث العائم -->
-<button class="fab-refresh" id="fabRefresh" onclick="refreshData()" title="تحديث">
-    <i class="fas fa-arrows-rotate"></i>
-</button>
 
 <div class="room-modal" id="roomModal">
     <div class="room-modal-header">
@@ -431,7 +440,23 @@
                 <i class="fas fa-person-walking-arrow-right"></i> مغادرة
             </button>
         </div>
+        <div class="am-note" id="assignModalNote"></div>
         <button class="am-cancel" onclick="closeAssignModal()">إلغاء</button>
+    </div>
+</div>
+
+<!-- نافذة إدخال كود الاستقبال -->
+<div class="code-modal" id="codeModal">
+    <div class="code-modal-card">
+        <div class="cm-icon"><i class="fas fa-lock"></i></div>
+        <div class="cm-title">كود الاستقبال</div>
+        <div class="cm-sub">برجاء إدخال كود الاستقبال لتعيين حالة الغرف</div>
+        <input type="password" id="codeInput" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+        <div class="cm-error" id="codeError"></div>
+        <div class="cm-actions">
+            <button class="cm-btn confirm" onclick="submitCode()">تأكيد</button>
+            <button class="cm-btn cancel" onclick="closeCodeModal()">إلغاء</button>
+        </div>
     </div>
 </div>
 
@@ -452,9 +477,9 @@
     <div class="options-modal-card">
         <div class="om-title"><i class="fas fa-gear"></i> الخيارات</div>
         <div class="om-options">
-            <button class="options-option" onclick="optionsRefresh()"><i class="fas fa-arrows-rotate"></i> تحديث</button>
             <button class="options-option" onclick="optionsAssign()"><i class="fas fa-user-tag"></i> تعيين الغرف</button>
             <button class="options-option" onclick="optionsTable()"><i class="fas fa-table"></i> الجدول</button>
+            <button class="options-option logout" onclick="logout()"><i class="fas fa-right-from-bracket"></i> خروج</button>
             <button class="options-option cancel" onclick="closeOptionsModal()"><i class="fas fa-xmark"></i> إلغاء</button>
         </div>
     </div>
@@ -468,6 +493,8 @@
 const SUPABASE_URL = 'https://qkfzbncbsutmmrjabmki.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_J8XqNl6HUVlRKiRGDqP7vQ_l0j6QWWx';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const RECEPTION_CODE = '1199';
 
 /* ================================================================
    خطوات التنظيف
@@ -513,7 +540,6 @@ let drafts = {};
 let realtimeChannel = null;
 let realtimeDebounce = null;
 
-// حالة نافذة التأكيد
 let confirmCallback = null;
 
 function todayStr() {
@@ -697,22 +723,8 @@ function showToast(msg, type) {
     toastTimer = setTimeout(() => { t.className = 'toast ' + (type || ''); }, 3000);
 }
 
-async function refreshData() {
-    showLoading('جاري تحديث البيانات...');
-    try {
-        currentDate = todayStr();
-        await fetchDayData(currentDate);
-        startRealtime();
-        renderFloorPage(currentFloor);
-        showToast('تم تحديث البيانات', 'success');
-    } catch (e) {
-        showToast('فشل التحديث — تحقق من الاتصال', 'error');
-    }
-    hideLoading();
-}
-
 /* ================================================================
-   تسجيل الدخول
+   تسجيل الدخول والخروج
    ================================================================ */
 async function submitLogin() {
     const val = document.getElementById('userNameInput').value.trim();
@@ -723,10 +735,9 @@ async function submitLogin() {
 }
 
 function logout() {
-    // إغلاق الصفحة مباشرة
+    closeOptionsModal();
     if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
     window.close();
-    // في حال لم يسمح المتصفح بالإغلاق، نعرض رسالة
     setTimeout(() => {
         try { window.open('', '_self'); window.close(); } catch (e) {}
     }, 100);
@@ -761,13 +772,9 @@ function openOptionsModal() {
 function closeOptionsModal() {
     document.getElementById('optionsModal').classList.remove('open');
 }
-function optionsRefresh() {
-    closeOptionsModal();
-    refreshData();
-}
 function optionsAssign() {
     closeOptionsModal();
-    toggleAssignMode();
+    openCodeModal();
 }
 function optionsTable() {
     closeOptionsModal();
@@ -775,19 +782,61 @@ function optionsTable() {
 }
 
 /* ================================================================
-   تعيين حالة الغرف
+   نافذة إدخال الكود
    ================================================================ */
-function toggleAssignMode() {
-    assignMode = !assignMode;
-    renderFloorPage(currentFloor);
+function openCodeModal() {
+    document.getElementById('codeInput').value = '';
+    document.getElementById('codeError').textContent = '';
+    document.getElementById('codeModal').classList.add('open');
+    setTimeout(() => document.getElementById('codeInput').focus(), 50);
+}
+function closeCodeModal() {
+    document.getElementById('codeModal').classList.remove('open');
+}
+function submitCode() {
+    const val = document.getElementById('codeInput').value.trim();
+    if (val === RECEPTION_CODE) {
+        closeCodeModal();
+        if (!assignMode) {
+            assignMode = true;
+            renderFloorPage(currentFloor);
+            showToast('تم تفعيل وضع تعيين الغرف', 'success');
+        }
+    } else {
+        document.getElementById('codeError').textContent = 'الكود غير صحيح — حاول مرة أخرى';
+        document.getElementById('codeInput').value = '';
+        document.getElementById('codeInput').focus();
+    }
 }
 
+/* ================================================================
+   تعيين حالة الغرف
+   ================================================================ */
 function openAssignModal(room) {
     assigningRoom = room;
     document.getElementById('assignModalTitle').textContent = `تعيين حالة الغرفة ${room}`;
     const status = getRoomStatus(room);
-    document.getElementById('optOccupied').classList.toggle('active', status === 'occupied');
-    document.getElementById('optDeparted').classList.toggle('active', status === 'departed');
+    const clean = isRoomClean(room);
+    const optOcc = document.getElementById('optOccupied');
+    const optDep = document.getElementById('optDeparted');
+    const note = document.getElementById('assignModalNote');
+
+    optOcc.classList.toggle('active', status === 'occupied');
+    optDep.classList.toggle('active', status === 'departed');
+
+    // منع تعيين نفس الحالة (إذا لم تكن نظيفة)
+    if (!clean) {
+        optOcc.disabled = (status === 'occupied');
+        optDep.disabled = (status === 'departed');
+        if (status === 'occupied') note.textContent = 'الغرفة مسكونة بالفعل';
+        else if (status === 'departed') note.textContent = 'الغرفة مغادرة بالفعل';
+        else note.textContent = '';
+    } else {
+        optOcc.disabled = false;
+        optDep.disabled = false;
+        note.textContent = 'الغرفة نظيفة — يمكن تعيين حالتها';
+    }
+
     document.getElementById('assignModal').classList.add('open');
 }
 
@@ -831,14 +880,6 @@ function selectFloor(f) {
     renderNav();
     renderFloorPage(f);
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    updateFabVisibility();
-}
-
-function updateFabVisibility() {
-    const fab = document.getElementById('fabRefresh');
-    const modalOpen = document.getElementById('roomModal').classList.contains('open');
-    const dataOpen = document.getElementById('dataPage').classList.contains('open');
-    fab.classList.toggle('hidden', modalOpen || dataOpen);
 }
 
 function renderFloorPage(floor) {
@@ -856,7 +897,6 @@ function renderFloorPage(floor) {
         roomsGrid.style.display = 'none';
         floorZeroContent.style.display = 'block';
         renderFloorZero();
-        updateFabVisibility();
         return;
     }
 
@@ -913,7 +953,6 @@ function renderFloorPage(floor) {
 
         const onclick = assignMode ? `openAssignModal('${room}')` : `confirmCleanRoom('${room}')`;
 
-        // اسم المنظف أو اسم من غيّر الحالة
         let workerHtml = '';
         if (clean && cleaner) {
             workerHtml = `<div class="room-cleaner"><i class="fas fa-user-check"></i> ${escapeHtml(cleaner)}</div>`;
@@ -929,13 +968,11 @@ function renderFloorPage(floor) {
             </div>
         `;
     }).join('');
-
-    updateFabVisibility();
 }
 
 function renderFloorZero() {
     const grand = { total: 0, clean: 0, occupied: 0, departed: 0, pending: 0 };
-    let cardsHtml = '';
+    let rowsHtml = '';
     FLOORS.forEach(floor => {
         const rooms = getRoomsForFloor(floor);
         let c = 0, o = 0, d = 0, p = 0;
@@ -948,17 +985,14 @@ function renderFloorZero() {
             else p++;
         });
         grand.total += rooms.length; grand.clean += c; grand.occupied += o; grand.departed += d; grand.pending += p;
-        cardsHtml += `
-            <div class="f0-card">
-                <div class="f0-floor">الدور ${floor}</div>
-                <div class="f0-total">${rooms.length} غرفة</div>
-                <div class="f0-rows">
-                    <div class="f0-row clean"><span class="lbl">نظيفة</span><span class="val">${c}</span></div>
-                    <div class="f0-row occupied"><span class="lbl">مسكونة</span><span class="val">${o}</span></div>
-                    <div class="f0-row departed"><span class="lbl">مغادرة</span><span class="val">${d}</span></div>
-                    <div class="f0-row pending"><span class="lbl">غير معينة</span><span class="val">${p}</span></div>
-                </div>
-            </div>`;
+        rowsHtml += `
+            <tr>
+                <td class="f0-floor">دور ${floor}</td>
+                <td class="f0-clean">${c}</td>
+                <td class="f0-occupied">${o}</td>
+                <td class="f0-departed">${d}</td>
+                <td class="f0-pending">${p}</td>
+            </tr>`;
     });
     document.getElementById('grandTotal').innerHTML = `
         <div class="gt-title">📊 الإجمالي العام لكل الأدوار</div>
@@ -969,11 +1003,23 @@ function renderFloorZero() {
             <div class="gt-item departed"><div class="gt-num">${grand.departed}</div><div class="gt-lbl">مغادرة</div></div>
             <div class="gt-item pending"><div class="gt-num">${grand.pending}</div><div class="gt-lbl">غير معينة</div></div>
         </div>`;
-    document.getElementById('floorZeroStats').innerHTML = cardsHtml;
+    document.getElementById('floorZeroStats').innerHTML = `
+        <table class="f0-table">
+            <thead>
+                <tr>
+                    <th>الدور</th>
+                    <th class="clean">نظيفة</th>
+                    <th class="occupied">مسكونة</th>
+                    <th class="departed">مغادرة</th>
+                    <th class="pending">غير معينة</th>
+                </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+        </table>`;
 }
 
 /* ================================================================
-   تأكيد قبل التنظيف (نافذة داخلية)
+   تأكيد قبل التنظيف
    ================================================================ */
 function confirmCleanRoom(room) {
     const status = getRoomStatus(room);
@@ -998,13 +1044,11 @@ function openRoomModal(room) {
             </div>`;
         document.getElementById('roomModal').classList.add('open');
         document.body.style.overflow = 'hidden';
-        updateFabVisibility();
         return;
     }
     renderRoomModalBody(room);
     document.getElementById('roomModal').classList.add('open');
     document.body.style.overflow = 'hidden';
-    updateFabVisibility();
 }
 
 function renderRoomModalBody(room) {
@@ -1158,7 +1202,6 @@ function closeRoomModal() {
     document.body.style.overflow = '';
     currentRoom = null;
     renderFloorPage(currentFloor);
-    updateFabVisibility();
 }
 
 document.addEventListener('keydown', (e) => {
@@ -1166,7 +1209,13 @@ document.addEventListener('keydown', (e) => {
         closeRoomModal();
         closeAssignModal();
         closeOptionsModal();
+        closeCodeModal();
         confirmNo();
+    }
+    if (e.key === 'Enter') {
+        if (document.getElementById('codeModal').classList.contains('open')) {
+            submitCode();
+        }
     }
 });
 
@@ -1177,12 +1226,10 @@ function openDataPage() {
     renderDataPage();
     document.getElementById('dataPage').classList.add('open');
     document.body.style.overflow = 'hidden';
-    updateFabVisibility();
 }
 function closeDataPage() {
     document.getElementById('dataPage').classList.remove('open');
     document.body.style.overflow = '';
-    updateFabVisibility();
 }
 
 async function renderDataPage() {
