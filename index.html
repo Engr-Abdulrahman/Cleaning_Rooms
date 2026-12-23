@@ -56,6 +56,7 @@
         box-shadow: 0 2px 8px rgba(0,0,0,0.5);
     }
     .buildings-nav::-webkit-scrollbar { display: none; }
+    .buildings-nav.hidden { display: none; }
     .building-tab {
         flex-shrink: 0; padding: 8px 16px; background: #141928;
         border: 1.5px solid #232a3d; border-radius: 6px; color: #94a3b8;
@@ -104,6 +105,23 @@
     .rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     @media (min-width: 500px) { .rooms-grid { grid-template-columns: repeat(4, 1fr); } }
 
+    /* عرض متتابع للأدوار في وضع النظافة */
+    .floor-section { margin-bottom: 18px; }
+    .floor-section-title {
+        font-size: 15px; font-weight: 800; color: #fbbf24;
+        background: #0a0d18; border: 1px solid rgba(251,191,36,0.25);
+        border-radius: 8px; padding: 8px 12px; margin-bottom: 10px;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .floor-section-title .fst-count {
+        margin-right: auto; font-size: 12px; color: #94a3b8; font-weight: 700;
+    }
+    .floor-section-empty {
+        text-align: center; color: #64748b; font-weight: 700; font-size: 12px;
+        padding: 14px; background: #0a0d18; border-radius: 8px;
+        border: 1px dashed #232a3d;
+    }
+
     .room-card {
         background: linear-gradient(145deg, #141928, #0a0d18);
         border-radius: 10px; border: 1px solid rgba(255,255,255,0.06);
@@ -123,7 +141,6 @@
     .room-card .room-cleaner { font-size: 10.5px; color: #4ade80; font-weight: 700; margin-top: 4px; }
     .room-card .room-status-worker { font-size: 10.5px; color: #94a3b8; font-weight: 700; margin-top: 4px; }
 
-    /* أيقونة الملاحظة على البطاقة */
     .room-card .note-badge {
         position: absolute; top: 8px; left: 8px;
         width: 22px; height: 22px; border-radius: 50%;
@@ -188,21 +205,17 @@
 
     .step-row { display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: #0a0d18; border-radius: 8px; margin-bottom: 8px; border-right: 3px solid #3b82f6; transition: all 0.2s; }
     .step-row.done { border-right-color: #22c55e; background: rgba(34,197,94,0.06); }
-    .step-row.skipped { border-right-color: #fbbf24; background: rgba(251,191,36,0.06); }
     .step-row .item-icon { flex-shrink: 0; width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-top: 1px; background: rgba(251,191,36,0.1); color: #fbbf24; border: 1px solid rgba(251,191,36,0.25); }
     .step-row.done .item-icon { background: rgba(34,197,94,0.12); color: #4ade80; border-color: rgba(34,197,94,0.35); }
-    .step-row.skipped .item-icon { background: rgba(251,191,36,0.12); color: #fbbf24; border-color: rgba(251,191,36,0.35); }
     .step-row .item-body { flex: 1; min-width: 0; }
     .step-row .item-name { font-size: 13.5px; font-weight: 800; color: #e2e8f0; margin-bottom: 4px; line-height: 1.45; transition: color 0.2s; }
     .step-row.done .item-name { color: #4ade80; }
-    .step-row.skipped .item-name { color: #fbbf24; }
     .step-row .item-sub { font-size: 11.5px; font-weight: 600; color: #94a3b8; line-height: 1.6; }
 
     .step-actions { display: flex; gap: 6px; margin-top: 10px; }
     .step-btn { flex: 1; padding: 8px 10px; border-radius: 6px; font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer; transition: all 0.2s; background: #141928; border: 1.5px solid #232a3d; color: #94a3b8; display: flex; align-items: center; justify-content: center; gap: 5px; }
     .step-btn:hover { border-color: #64748b; color: #e2e8f0; }
     .step-btn.done-btn.active { background: #22c55e; border-color: #22c55e; color: #060810; }
-    .step-btn.skip-btn.active { background: #fbbf24; border-color: #fbbf24; color: #060810; }
 
     .room-notes-box { background: #0a0d18; border-radius: 8px; padding: 12px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.08); }
     .room-notes-box label { display: block; font-size: 12px; font-weight: 800; color: #fbbf24; margin-bottom: 6px; }
@@ -449,6 +462,7 @@
     </div>
 
     <div class="rooms-grid" id="roomsGrid"></div>
+    <div id="sequentialFloors" style="display:none;"></div>
 
     <div class="foot-note">© نظام قائمة تنظيف غرف فندق حياة المدينة</div>
 </div>
@@ -929,6 +943,8 @@ function submitCode() {
         closeCodeModal();
         if (!assignMode) {
             assignMode = true;
+            currentFloor = 1;
+            renderNav();
             renderFloorPage(currentFloor);
             showToast('تم تفعيل وضع تعيين الغرف', 'success');
         }
@@ -996,7 +1012,6 @@ function openAssignModal(room) {
     optDep.classList.toggle('active', status === 'departed');
     optMain.classList.toggle('active', status === 'maintenance');
 
-    // منع تعيين نفس الحالة (إذا لم تكن نظيفة)
     if (!clean) {
         optOcc.disabled = (status === 'occupied');
         optDep.disabled = (status === 'departed');
@@ -1012,7 +1027,6 @@ function openAssignModal(room) {
         note.textContent = 'الغرفة نظيفة — يمكن تعيين حالتها';
     }
 
-    // تحميل الملاحظات الحالية (إن وجدت)
     const existingNotes = getRoomNotes(room);
     const notesEl = document.getElementById('assignNotes');
     notesEl.value = existingNotes || '';
@@ -1044,12 +1058,9 @@ async function applyRoomStatus(status) {
     closeAssignModal();
     showLoading('جاري الحفظ...');
     try {
-        // 1. تحديث الحالة الحالية
         await sbSetRoomStatus(room, status, currentDate, notes || null);
-        // 2. إضافة سجل في التاريخ
         await sbAddHistory(room, status, notes || null, currentDate);
 
-        // 3. تحديث الحالة المحلية
         if (!allStatus[currentDate]) allStatus[currentDate] = { __map__: {} };
         if (!allStatus[currentDate].__map__) allStatus[currentDate].__map__ = {};
         allStatus[currentDate].__map__[room] = { status, worker: currentUser, notes: notes || null };
@@ -1067,6 +1078,12 @@ async function applyRoomStatus(status) {
    ================================================================ */
 function renderNav() {
     const nav = document.getElementById('buildingsNav');
+    if (!assignMode) {
+        nav.classList.add('hidden');
+        nav.innerHTML = '';
+        return;
+    }
+    nav.classList.remove('hidden');
     let html = `<button class="building-tab floor-zero ${currentFloor === 0 ? 'active' : ''}" onclick="selectFloor(0)">F0</button>`;
     html += FLOORS.map(f => `<button class="building-tab ${f === currentFloor ? 'active' : ''}" onclick="selectFloor(${f})">F${f}</button>`).join('');
     nav.innerHTML = html;
@@ -1080,11 +1097,24 @@ function selectFloor(f) {
 }
 
 function renderFloorPage(floor) {
+    if (!assignMode) {
+        renderCleanMode();
+        return;
+    }
+    renderAssignMode(floor);
+}
+
+/* ---------- وضع التعيين (كما هو) ---------- */
+function renderAssignMode(floor) {
     const welcomeCard = document.getElementById('welcomeCard');
     const greetHello = document.getElementById('greetHello');
     const statusSummary = document.getElementById('statusSummary');
     const floorZeroContent = document.getElementById('floorZeroContent');
     const roomsGrid = document.getElementById('roomsGrid');
+    const sequential = document.getElementById('sequentialFloors');
+
+    sequential.style.display = 'none';
+    sequential.innerHTML = '';
 
     if (floor === 0) {
         welcomeCard.classList.remove('assign-mode');
@@ -1102,15 +1132,9 @@ function renderFloorPage(floor) {
     roomsGrid.style.display = 'grid';
 
     const rooms = getRoomsForFloor(floor);
-    if (assignMode) {
-        welcomeCard.classList.add('assign-mode');
-        greetHello.textContent = '🏷️ وضع تعيين الغرف — الدور';
-        document.getElementById('greetName').textContent = `${floor} — اضغط على الغرفة لتعيين حالتها`;
-    } else {
-        welcomeCard.classList.remove('assign-mode');
-        greetHello.textContent = '🏨 الدور';
-        document.getElementById('greetName').textContent = `الدور ${floor} — ${currentUser || ''}`;
-    }
+    welcomeCard.classList.add('assign-mode');
+    greetHello.textContent = '🏷️ وضع تعيين الغرف — الدور';
+    document.getElementById('greetName').textContent = `${floor} — اضغط على الغرفة لتعيين حالتها`;
 
     let cleanCount = 0, occupiedCount = 0, departedCount = 0, maintenanceCount = 0, pendingCount = 0;
     rooms.forEach(room => {
@@ -1129,37 +1153,107 @@ function renderFloorPage(floor) {
         <div class="ss-item pending"><div class="ss-count">${pendingCount}</div><div class="ss-label">غير معينة</div></div>
     `;
 
-    roomsGrid.innerHTML = rooms.map(room => {
-        const status = getRoomStatus(room);
-        const statusWorker = getRoomStatusWorker(room);
-        const notes = getRoomNotes(room);
+    roomsGrid.innerHTML = rooms.map(room => buildRoomCard(room, true)).join('');
+}
 
-        let cardClass = '', statusText = 'غير معينة', statusClass = 'pending';
-        if (status === 'clean') { cardClass = 'clean'; statusText = 'نظيفة'; statusClass = 'clean'; }
-        else if (status === 'occupied') { cardClass = 'occupied-room'; statusText = 'مسكونة'; statusClass = 'occupied'; }
-        else if (status === 'departed') { cardClass = 'departed-room'; statusText = 'مغادرة'; statusClass = 'departed'; }
-        else if (status === 'maintenance') { cardClass = 'maintenance-room'; statusText = 'صيانة'; statusClass = 'maintenance'; }
+/* ---------- وضع النظافة (الافتراضي) ---------- */
+function renderCleanMode() {
+    const welcomeCard = document.getElementById('welcomeCard');
+    const greetHello = document.getElementById('greetHello');
+    const statusSummary = document.getElementById('statusSummary');
+    const floorZeroContent = document.getElementById('floorZeroContent');
+    const roomsGrid = document.getElementById('roomsGrid');
+    const sequential = document.getElementById('sequentialFloors');
+    const buildingsNav = document.getElementById('buildingsNav');
 
-        const onclick = assignMode ? `openAssignModal('${room}')` : `confirmCleanRoom('${room}')`;
+    buildingsNav.classList.add('hidden');
+    buildingsNav.innerHTML = '';
 
-        let workerHtml = '';
-        if (status === 'clean' && statusWorker) {
-            workerHtml = `<div class="room-cleaner"><i class="fas fa-user-check"></i> ${escapeHtml(statusWorker)}</div>`;
-        } else if (status && status !== 'clean' && statusWorker) {
-            workerHtml = `<div class="room-status-worker"><i class="fas fa-user-pen"></i> ${escapeHtml(statusWorker)}</div>`;
+    welcomeCard.classList.remove('assign-mode');
+    greetHello.textContent = '🧹 قائمة التنظيف';
+    document.getElementById('greetName').textContent = `${currentUser || ''} — الغرف المطلوب تنظيفها أو التي تم تنظيفها`;
+
+    floorZeroContent.style.display = 'none';
+    roomsGrid.style.display = 'none';
+    sequential.style.display = 'block';
+
+    // فلترة الغرف: مغادرة، صيانة، نظيفة فقط (لا مسكونة ولا غير معينة)
+    let cleanCount = 0, occupiedCount = 0, departedCount = 0, maintenanceCount = 0, pendingCount = 0;
+    const allowedStatuses = ['departed', 'maintenance', 'clean'];
+    const visibleRooms = [];
+
+    FLOORS.forEach(floor => {
+        const rooms = getRoomsForFloor(floor);
+        rooms.forEach(room => {
+            const status = getRoomStatus(room);
+            if (allowedStatuses.includes(status)) {
+                visibleRooms.push({ floor, room });
+                if (status === 'clean') cleanCount++;
+                else if (status === 'departed') departedCount++;
+                else if (status === 'maintenance') maintenanceCount++;
+            }
+        });
+    });
+
+    statusSummary.style.display = 'grid';
+    statusSummary.innerHTML = `
+        <div class="ss-item clean"><div class="ss-count">${cleanCount}</div><div class="ss-label">نظيفة</div></div>
+        <div class="ss-item occupied"><div class="ss-count">0</div><div class="ss-label">مسكونة</div></div>
+        <div class="ss-item departed"><div class="ss-count">${departedCount}</div><div class="ss-label">مغادرة</div></div>
+        <div class="ss-item maintenance"><div class="ss-count">${maintenanceCount}</div><div class="ss-label">صيانة</div></div>
+        <div class="ss-item pending"><div class="ss-count">0</div><div class="ss-label">غير معينة</div></div>
+    `;
+
+    let html = '';
+    FLOORS.forEach(floor => {
+        const floorRooms = visibleRooms.filter(x => x.floor === floor).map(x => x.room);
+        html += `
+            <div class="floor-section">
+                <div class="floor-section-title">
+                    <i class="fas fa-layer-group"></i> Floor ${floor}
+                    <span class="fst-count">${floorRooms.length} غرفة</span>
+                </div>`;
+        if (floorRooms.length === 0) {
+            html += `<div class="floor-section-empty">لا توجد غرف للتنظيف في هذا الدور</div>`;
+        } else {
+            html += `<div class="rooms-grid">${floorRooms.map(room => buildRoomCard(room, false)).join('')}</div>`;
         }
+        html += `</div>`;
+    });
 
-        const noteBadgeHtml = notes ? `<div class="note-badge" title="${escapeHtml(notes)}"><i class="fas fa-comment"></i></div>` : '';
+    sequential.innerHTML = html;
+}
 
-        return `
-            <div class="room-card ${cardClass}" onclick="${onclick}">
-                ${noteBadgeHtml}
-                <div class="room-number">${room}</div>
-                <div class="room-status-text ${statusClass}">${statusText}</div>
-                ${workerHtml}
-            </div>
-        `;
-    }).join('');
+function buildRoomCard(room, isAssignMode) {
+    const status = getRoomStatus(room);
+    const statusWorker = getRoomStatusWorker(room);
+    const notes = getRoomNotes(room);
+
+    let cardClass = '', statusText = 'غير معينة', statusClass = 'pending';
+    if (status === 'clean') { cardClass = 'clean'; statusText = 'نظيفة'; statusClass = 'clean'; }
+    else if (status === 'occupied') { cardClass = 'occupied-room'; statusText = 'مسكونة'; statusClass = 'occupied'; }
+    else if (status === 'departed') { cardClass = 'departed-room'; statusText = 'مغادرة'; statusClass = 'departed'; }
+    else if (status === 'maintenance') { cardClass = 'maintenance-room'; statusText = 'صيانة'; statusClass = 'maintenance'; }
+
+    const onclick = isAssignMode ? `openAssignModal('${room}')` : `confirmCleanRoom('${room}')`;
+
+    let workerHtml = '';
+    if (status === 'clean' && statusWorker) {
+        workerHtml = `<div class="room-cleaner"><i class="fas fa-user-check"></i> ${escapeHtml(statusWorker)}</div>`;
+    } else if (status && status !== 'clean' && statusWorker) {
+        workerHtml = `<div class="room-status-worker"><i class="fas fa-user-pen"></i> ${escapeHtml(statusWorker)}</div>`;
+    }
+
+    const noteBadgeHtml = notes ? `<div class="note-badge" title="${escapeHtml(notes)}"><i class="fas fa-comment"></i></div>` : '';
+
+    return `
+        <div class="room-card ${cardClass}" onclick="${onclick}">
+            ${noteBadgeHtml}
+            <div class="room-number">${room}</div>
+            <div class="room-status-text ${statusClass}">${statusText}</div>
+            ${workerHtml}
+        </div>
+    `;
 }
 
 function renderFloorZero() {
@@ -1305,8 +1399,7 @@ function renderRoomModalBody(room) {
         const cleaner = d.worker || getRoomCleaner(room) || '';
         const stepsHtml = CLEAN_STEPS.map(s => {
             const state = steps[s.key] || null;
-            const cls = state === 'done' ? 'done' : state === 'skip' ? 'skipped' : '';
-            const label = state === 'done' ? 'تمت' : state === 'skip' ? 'متجاوزة' : '—';
+            const cls = state === 'done' ? 'done' : '';
             return `
                 <div class="step-row ${cls}">
                     <div class="item-icon"><i class="fas ${s.icon}"></i></div>
@@ -1314,7 +1407,7 @@ function renderRoomModalBody(room) {
                         <div class="item-name">${s.name}</div>
                         <div class="item-sub">${s.sub}</div>
                         <div style="margin-top:8px;font-size:12px;font-weight:800;color:${state === 'done' ? '#4ade80' : '#fbbf24'};">
-                            ${state === 'done' ? '✅' : '⏭️'} ${label}
+                            ${state === 'done' ? '✅ تمت' : '—'}
                         </div>
                     </div>
                 </div>`;
@@ -1336,12 +1429,11 @@ function renderRoomModalBody(room) {
     const draft = getDraft(room);
     const dsteps = draft.steps || {};
     const dnote = draft.note || '';
-    let doneCount = 0, skipCount = 0;
+    let doneCount = 0;
     CLEAN_STEPS.forEach(s => {
         if (dsteps[s.key] === 'done') doneCount++;
-        else if (dsteps[s.key] === 'skip') skipCount++;
     });
-    const completed = doneCount + skipCount;
+    const completed = doneCount;
     const total = CLEAN_STEPS.length;
 
     const summaryHtml = `
@@ -1355,7 +1447,7 @@ function renderRoomModalBody(room) {
 
     const stepsHtml = CLEAN_STEPS.map(s => {
         const state = dsteps[s.key] || null;
-        const cls = state === 'done' ? 'done' : state === 'skip' ? 'skipped' : '';
+        const cls = state === 'done' ? 'done' : '';
         return `
             <div class="step-row ${cls}">
                 <div class="item-icon"><i class="fas ${s.icon}"></i></div>
@@ -1364,12 +1456,8 @@ function renderRoomModalBody(room) {
                     <div class="item-sub">${s.sub}</div>
                     <div class="step-actions">
                         <button class="step-btn done-btn ${state === 'done' ? 'active' : ''}"
-                            onclick="handleDraftStep('${room}','${s.key}','done')">
+                            onclick="handleDraftStep('${room}','${s.key}')">
                             <i class="fas fa-check"></i> تمت
-                        </button>
-                        <button class="step-btn skip-btn ${state === 'skip' ? 'active' : ''}"
-                            onclick="handleDraftStep('${room}','${s.key}','skip')">
-                            <i class="fas fa-forward"></i> متجاوزة
                         </button>
                     </div>
                 </div>
@@ -1389,7 +1477,7 @@ function renderRoomModalBody(room) {
                 <i class="fas fa-check-double"></i> اعتماد التنظيف
             </button>
             <div class="approve-hint ${canApprove ? '' : 'pending'}">
-                ${canApprove ? '✅ جميع الخطوات محددة — اضغط للاعتماد' : `⚠️ يجب تحديد (تمت / متجاوزة) لكل الخطوات العشر (${completed}/${total})`}
+                ${canApprove ? '✅ جميع الخطوات تمت — اضغط للاعتماد' : `⚠️ يجب تحديد "تمت" لكل الخطوات العشر (${completed}/${total})`}
             </div>
         </div>`;
 
@@ -1411,10 +1499,15 @@ function deleteDraft(room) {
     localStorage.removeItem(`HMH_DRAFT_${currentDate}_${room}`);
 }
 
-function handleDraftStep(room, stepKey, action) {
+function handleDraftStep(room, stepKey) {
     const draft = getDraft(room);
     if (!draft.steps) draft.steps = {};
-    draft.steps[stepKey] = action;
+    // ضغطة تفعّل / ضغطة تلغي
+    if (draft.steps[stepKey] === 'done') {
+        delete draft.steps[stepKey];
+    } else {
+        draft.steps[stepKey] = 'done';
+    }
     saveDraft(room, draft);
     renderRoomModalBody(room);
 }
@@ -1431,8 +1524,8 @@ async function handleApprove(room) {
     const draft = getDraft(room);
     if (!draft || !draft.steps) { showToast('لا توجد خطوات محددة', 'error'); return; }
     for (const s of CLEAN_STEPS) {
-        if (draft.steps[s.key] !== 'done' && draft.steps[s.key] !== 'skip') {
-            showToast('يجب تحديد كل الخطوات العشر', 'error'); return;
+        if (draft.steps[s.key] !== 'done') {
+            showToast('يجب تحديد "تمت" لكل الخطوات العشر', 'error'); return;
         }
     }
     showLoading('جاري اعتماد التنظيف...');
